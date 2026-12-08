@@ -108,7 +108,7 @@ const compareUrl = 'https://demo.file-viewer.app/compare.html'
 const githubUrl = 'https://github.com/flyfish-dev/file-viewer'
 const githubApiUrl = 'https://api.github.com/repos/flyfish-dev/file-viewer'
 const releasesUrl = 'https://github.com/flyfish-dev/file-viewer/releases'
-const currentReleaseVersion = '3.3.7'
+const currentReleaseVersion = '3.4.0'
 const currentReleaseUrl = releasesUrl
 const registeredExtensionCount = FORMAT_CATALOG_SUMMARY.registeredExtensionCount
 const stableExtensionCount = FORMAT_CATALOG_SUMMARY.stableExtensionCount
@@ -150,8 +150,8 @@ const siteMetadata = {
   zh: {
     lang: 'zh-CN',
     canonical: siteRootUrl,
-    title: 'File Viewer - Office、PDF、CAD 浏览器文件预览',
-    description: `开源 File Viewer 在浏览器内预览 Office、PDF、CAD 等 ${registeredExtensionCount} 个扩展名（${stableExtensionCount} 个稳定、${experimentalExtensionCount} 个实验），通过 ${previewPipelineCount} 条链路按需加载，无需服务端转码，支持离线与私有化部署。`,
+    title: 'File Viewer：纯前端文件预览组件，浏览器在线预览 Office、PDF、CAD',
+    description: `轻量级纯前端文件预览组件：嵌入业务系统，在浏览器里在线预览 Word、Excel、PPT、PDF、OFD 和 DWG 图纸，无需后端转码、无需安装插件，支持 Vue、React、Web Component，可内网离线私有化部署。${registeredExtensionCount} 个已注册扩展名（${stableExtensionCount} 个稳定、${experimentalExtensionCount} 个实验）。`,
     ogLocale: 'zh_CN',
     ogLocaleAlternate: 'en_US',
     imageAlt: 'File Viewer：浏览器内预览文件，资源可自托管'
@@ -173,7 +173,9 @@ hljs.registerLanguage('javascript', javascript)
 hljs.registerLanguage('typescript', typescript)
 hljs.registerLanguage('xml', xml)
 
-const locale = ref<Locale>('en')
+// Prerendered pages are static zh at "/" and en at "/en/". The same value is used by the
+// build-time prerender (no window) and by hydration, so the first client render matches the HTML.
+const locale = ref<Locale>(resolveBootLocale())
 const siteTheme = ref<SiteTheme>('light')
 const siteMain = ref<HTMLElement | null>(null)
 const topbar = ref<HTMLElement | null>(null)
@@ -240,7 +242,14 @@ const localizedCompareUrl = computed(() => resolveLocalizedDemoUrl(compareUrl))
 const localizedDocsUrl = computed(() => resolveLocalizedDocsUrl())
 const localizedDocsQuickstartUrl = computed(() => resolveLocalizedDocsUrl('guide/quickstart'))
 const cliPageUrl = computed(() => (isZh.value ? '/cli/' : '/en/cli/'))
-const commercialPageUrl = computed(() => (isZh.value ? '/commercial/' : '/en/commercial/'))
+const commercialPageUrl = computed(() => {
+  const path = isZh.value ? '/commercial/' : '/en/commercial/'
+  const theme = siteTheme.value
+  return typeof window !== 'undefined' &&
+    new URLSearchParams(window.location.search).get('theme') === theme
+    ? `${path}?theme=${theme}`
+    : path
+})
 
 function formatStarCount(count: number) {
   if (count >= 1000000) {
@@ -279,10 +288,16 @@ function applyTheme(nextTheme: SiteTheme) {
 }
 
 function toggleTheme() {
-  siteTheme.value = siteTheme.value === 'light' ? 'dark' : 'light'
+  const nextTheme = siteTheme.value === 'light' ? 'dark' : 'light'
+  siteTheme.value = nextTheme
   const url = new URL(window.location.href)
-  url.searchParams.set('theme', siteTheme.value)
+  url.searchParams.set('theme', nextTheme)
   window.history.replaceState(null, '', url)
+  try {
+    window.localStorage.setItem(siteThemePreferenceKey, nextTheme)
+  } catch {
+    // The active theme still applies when storage is unavailable.
+  }
 }
 
 async function loadGithubStarCount() {
@@ -313,7 +328,7 @@ const copy = {
     nav: { demo: '在线演示' },
     hero: {
       subtitle:
-        '支持 Office 文档、PDF、CAD 图纸和压缩包。文件由浏览器处理，可以部署到内网，也能离线用。',
+        '嵌入业务系统的纯前端文件预览组件：在浏览器里直接看 Word、Excel、PPT、PDF 和 CAD 图纸，不用后端转码、不装插件，内网离线也能用。',
       secondary: '接入文档',
       proof: [
         `${stableExtensionCount} 个稳定扩展名`,
@@ -984,6 +999,14 @@ const activeFlatNavId = computed<NavAnchorId | null>(() => {
   return null
 })
 
+function resolveBootLocale(): Locale {
+  const pathname =
+    typeof window !== 'undefined'
+      ? window.location.pathname
+      : ((globalThis as { __FV_SSR_PATH__?: string }).__FV_SSR_PATH__ ?? '/')
+  return resolveLocaleFromPathname(pathname) ?? 'zh'
+}
+
 function resolveLocaleFromPathname(pathname: string): Locale | undefined {
   const normalizedPathname = pathname.toLowerCase()
   if (normalizedPathname === '/en' || normalizedPathname.startsWith('/en/')) {
@@ -1262,14 +1285,7 @@ watch(locale, (nextLocale) => {
   void nextTick(requestPageNavStateUpdate)
 })
 
-watch(siteTheme, (nextTheme) => {
-  applyTheme(nextTheme)
-  try {
-    window.localStorage.setItem(siteThemePreferenceKey, nextTheme)
-  } catch {
-    // The active theme still applies when storage is unavailable.
-  }
-})
+watch(siteTheme, applyTheme)
 
 onMounted(async () => {
   siteTheme.value = resolveInitialTheme()

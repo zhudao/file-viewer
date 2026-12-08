@@ -4,6 +4,32 @@ description: "快速排查 File Viewer 组件选型、Full 包资源、Worker/WA
 
 # 常见问题
 
+## 选型类问题速答
+
+### File Viewer 需要后端转换服务吗？
+
+不需要。内置渲染器在浏览器里解析和渲染文件，不依赖转换后端，用户也不用安装插件。需要归档固化为 PDF、OCR 或批量转换时，仍建议服务端转码，见 [kkFileView 替代方案与选型](/zh/guide/kkfileview-alternative)。
+
+### 怎么在自己的系统里嵌入文件预览？
+
+安装对应框架的标准包和一个 preset，传入文件 `url` 或 `File`，给容器设置高度，见 [如何在自己的系统里嵌入文件预览](/zh/guide/embed-file-preview)。
+
+### 有没有轻量级的文件预览组件？
+
+标准组件包（`@file-viewer/vue3`、`@file-viewer/react`、`@file-viewer/web` 等）只包含当前框架的原生组件和基础能力，重型渲染器按文件类型按需加载；再按业务只装需要的 preset 或单个 renderer。
+
+### 浏览器里能预览 docx、xlsx、pptx、pdf 吗？
+
+可以，见 [浏览器在线预览 docx / xlsx / pptx / pdf](/zh/guide/browser-office-preview)。
+
+### 能预览 DWG 图纸吗？
+
+可以，见 [浏览器预览 DWG / DXF 图纸](/zh/guide/browser-cad-preview)。注意 CAD 运行时使用 AGPL-3.0-only 许可证。
+
+### OA / ERP 附件怎么预览？带登录态的文件怎么办？
+
+见 [OA / ERP 附件预览](/zh/guide/oa-erp-attachment-preview)。
+
 ## 不同生态应该安装哪个包
 
 新项目优先选择 `@file-viewer/*` 标准包名:
@@ -39,9 +65,9 @@ description: "快速排查 File Viewer 组件选型、Full 包资源、Worker/WA
 
 ## 如何确认 DOCX 0.3.31 修复已经生效
 
-当前 Word renderer 的主线程和离线 Worker 均使用 `@file-viewer/docx@0.3.43`。中西文混排时，中文等东亚文字按文档指定的东亚字体渲染。它包含日文文字、VML 文本框、Apache POI `w:hMerge`、多分节浮动图形、复杂框架、定位页面、修订、段落标记和软换行修复，并默认阻断文档中的外部资源。
+当前 Word renderer 的主线程和离线 Worker 均使用 `@file-viewer/docx@0.3.44`。中西文混排时，中文等东亚文字按文档指定的东亚字体渲染。它包含日文文字、VML 文本框、Apache POI `w:hMerge`、多分节浮动图形、复杂框架、定位页面、修订、段落标记和软换行修复，并默认阻断文档中的外部资源。
 
-升级后需要重新发布同版本 viewer assets，并在浏览器网络面板确认 `vendor/docx/docx.worker.js?file-viewer-docx=0.3.43`（可能位于自定义 `file-viewer/` 基址下）真实返回 JavaScript。不要混用旧版本 Worker；如果仍看到旧布局，请清理 CDN 或 Service Worker 缓存后重新加载文档。
+升级后需要重新发布同版本 viewer assets，并在浏览器网络面板确认 `vendor/docx/docx.worker.js?file-viewer-docx=0.3.44`（可能位于自定义 `file-viewer/` 基址下）真实返回 JavaScript。不要混用旧版本 Worker；如果仍看到旧布局，请清理 CDN 或 Service Worker 缓存后重新加载文档。
 
 ## npm 11 安装时报 `Cannot read properties of null (reading 'matches')`
 

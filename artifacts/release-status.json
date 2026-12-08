@@ -1,30 +1,30 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-11-26T09:47:12.325Z",
-  "version": "3.3.7",
+  "generatedAt": "2026-12-08T03:24:42.977Z",
+  "version": "3.4.0",
   "sourcePolicy": "private-complete-original-workspace",
   "openSourcePolicy": "public-open-source-main-repository",
   "sourceBaseline": {
     "repository": "https://git.flyfish.dev/flyfish-group/file-viewer.git",
     "branch": "main",
     "policy": "private-complete-original-workspace",
-    "authoritativeCommit": "b5f8219fa4ccf48b6f415a7a54c53c9f6aeb9bf0",
+    "authoritativeCommit": "932290b12f179221065dae151738559372c7ecfa",
     "localBranch": "main",
-    "localCommit": "b5f8219fa4ccf48b6f415a7a54c53c9f6aeb9bf0",
+    "localCommit": "932290b12f179221065dae151738559372c7ecfa",
     "inSync": true,
     "note": "Private Gitea main is the complete original aggregate workspace. The local checkout branch is only the execution context and can be transitional during branch cutover."
   },
   "local": {
     "branch": "main",
-    "commit": "b5f8219fa4ccf48b6f415a7a54c53c9f6aeb9bf0",
-    "shortCommit": "b5f8219fa4",
+    "commit": "932290b12f179221065dae151738559372c7ecfa",
+    "shortCommit": "932290b12",
     "dirty": false
   },
   "sourceRemote": {
     "url": "https://git.flyfish.dev/flyfish-group/file-viewer.git",
     "branch": "main",
     "ok": true,
-    "hash": "b5f8219fa4ccf48b6f415a7a54c53c9f6aeb9bf0",
+    "hash": "932290b12f179221065dae151738559372c7ecfa",
     "error": ""
   },
   "openSourceMain": {
@@ -32,7 +32,7 @@
       "url": "https://github.com/flyfish-dev/file-viewer",
       "branch": "main",
       "ok": true,
-      "hash": "100903f11facb6df0ca519f3435a968d219915c6",
+      "hash": "9b2e86798a092ecf97e7eef38d2c946109c273be",
       "error": ""
     },
     "gitee": {
@@ -45,15 +45,15 @@
     "inSync": false,
     "syncMode": "stale",
     "treeChecked": true,
-    "referenceTree": "d18546f604f6ddef81e1b2050518aeafcf5de97c",
+    "referenceTree": "eee74701dd52436183e8b7dc888b3cf0e49a091d",
     "giteeTree": "dea9c935aefae52bdd7d61096092600fa128dd74",
     "treeError": "",
     "reportHashNote": "The open-source main repository mirrors the current public source tree and records the private source commit in the public commit body for traceability. The observed remote hash can trail until that mirror commit is pushed. Gitee can intentionally use a shallow snapshot commit; inSync is true when the file tree matches even if commit hashes differ. Use pnpm audit:ecosystem-status for live remote heads."
   },
   "githubRelease": {
     "ok": true,
-    "tag": "v3.3.7",
-    "url": "https://github.com/flyfish-dev/file-viewer/releases/tag/v3.3.7",
+    "tag": "v3.4.0",
+    "url": "https://github.com/flyfish-dev/file-viewer/releases/tag/v3.4.0",
     "assetCount": 100,
     "hasManifest": true,
     "hasStatus": true,
@@ -68,7 +68,7 @@
         "url": "https://github.com/flyfish-dev/file-viewer-core",
         "branch": "main",
         "ok": true,
-        "hash": "a5dcd4e894a059b943a7ba2a3876c8f9704b53bf",
+        "hash": "b5d4d51b00337b471004dd97626520cedd391802",
         "error": ""
       },
       "gitee": {
@@ -86,7 +86,7 @@
         "url": "https://github.com/flyfish-dev/file-viewer-web",
         "branch": "main",
         "ok": true,
-        "hash": "f4c5b90c41f2b03cb0b0b01622002a89f7f4586f",
+        "hash": "2dfa7a70943236c18ecfa2567841f9fd7f112c34",
         "error": ""
       },
       "gitee": {
@@ -104,7 +104,7 @@
         "url": "https://github.com/flyfish-dev/file-viewer-web-full",
         "branch": "main",
         "ok": true,
-        "hash": "3218a57c2d9833abc2836cd0e6a4a2842bb1b1cd",
+        "hash": "d1d873b0dab60e632594ccfc4ada82e24d99a74a",
         "error": ""
       },
       "gitee": {
@@ -122,7 +122,7 @@
         "url": "https://github.com/flyfish-dev/file-viewer-vue3",
         "branch": "main",
         "ok": true,
-        "hash": "bc146c04865052cbdf5daab975629e14bfa83cd9",
+        "hash": "769e40c37972f302e513c14f8f3379e36ee9621c",
         "error": ""
       },
       "gitee": {
@@ -140,7 +140,7 @@
         "url": "https://github.com/flyfish-dev/file-viewer-vue3-full",
         "branch": "main",
         "ok": true,
-        "hash": "e520faf8ba1c2922c4f1a0413c489ba401753310",
+        "hash": "7ddd5374b4221fdc7030937bdd462e24ff2ff83e",
         "error": ""
       },
       "gitee": {
@@ -158,7 +158,7 @@
         "url": "https://github.com/flyfish-dev/file-viewer-vue2.7",
         "branch": "main",
         "ok": true,
-        "hash": "394e447485750cc4bfd38863bc372f987a45f00a",
+        "hash": "82c7a825f461dc4686ce6ccf8a1ee989dd0b3548",
         "error": ""
       },
       "gitee": {
@@ -176,7 +176,7 @@
         "url": "https://github.com/flyfish-dev/file-viewer-vue2.7-full",
         "branch": "main",
         "ok": true,
-        "hash": "8d7a8f367c2fb56de5b033684221263bf02b5b8a",
+        "hash": "9294f55c3102d6589a5289810c33d2c7170293fe",
         "error": ""
       },
       "gitee": {
@@ -194,7 +194,7 @@
         "url": "https://github.com/flyfish-dev/file-viewer-vue2.6",
         "branch": "main",
         "ok": true,
-        "hash": "64704eb534c68d52e93fd6c30d48801032d20e58",
+        "hash": "3db926d18520c764156f95f56787895612b6549f",
         "error": ""
       },
       "gitee": {
@@ -212,7 +212,7 @@
         "url": "https://github.com/flyfish-dev/file-viewer-vue2.6-full",
         "branch": "main",
         "ok": true,
-        "hash": "b210a8487ce03db213bb91dd606455b753d1c6dc",
+        "hash": "a89dd7872ca5c285b572a4c4c14968dac11ffdb4",
         "error": ""
       },
       "gitee": {
@@ -230,7 +230,7 @@
         "url": "https://github.com/flyfish-dev/file-viewer-react",
         "branch": "main",
         "ok": true,
-        "hash": "996bf15bb31491c4bbf9754225b6df6b7d5218f8",
+        "hash": "abcb2eba219ff97aceb25a0a6214df09f7f0f18e",
         "error": ""
       },
       "gitee": {
@@ -248,7 +248,7 @@
         "url": "https://github.com/flyfish-dev/file-viewer-react-full",
         "branch": "main",
         "ok": true,
-        "hash": "339ad857643173d61f9087193f1ca67772fbe584",
+        "hash": "75e555f000a1714489915d2b96da3e22a999e857",
         "error": ""
       },
       "gitee": {
@@ -266,7 +266,7 @@
         "url": "https://github.com/flyfish-dev/file-viewer-react-legacy",
         "branch": "main",
         "ok": true,
-        "hash": "467b23e6434602c542104c8907e3d88befbd3c8b",
+        "hash": "fcb3faceafb072b24a12a81e75cf12849bd79dd1",
         "error": ""
       },
       "gitee": {
@@ -284,7 +284,7 @@
         "url": "https://github.com/flyfish-dev/file-viewer-react-legacy-full",
         "branch": "main",
         "ok": true,
-        "hash": "5ab8e114163244ec86c4dcebf9d5eb943c0f9a6c",
+        "hash": "e652d368b96d6947fd1c698fd62eaa0c9e5d2cf3",
         "error": ""
       },
       "gitee": {
@@ -302,7 +302,7 @@
         "url": "https://github.com/flyfish-dev/file-viewer-jquery",
         "branch": "main",
         "ok": true,
-        "hash": "6c1c56a6d0d97b99e46393a09c538da750ca7be6",
+        "hash": "047f8d45f962221ecdb9ed4f0077d8be01cd88bd",
         "error": ""
       },
       "gitee": {
@@ -320,7 +320,7 @@
         "url": "https://github.com/flyfish-dev/file-viewer-jquery-full",
         "branch": "main",
         "ok": true,
-        "hash": "ad0f7892a5faeadc6698337e6ca12e75f586a72d",
+        "hash": "a1e782908edb2cc51629d3ac7204bf0fabe8fffb",
         "error": ""
       },
       "gitee": {
@@ -338,7 +338,7 @@
         "url": "https://github.com/flyfish-dev/file-viewer-svelte",
         "branch": "main",
         "ok": true,
-        "hash": "c72e2d433e758835e5ea470672918ed6ddcc1293",
+        "hash": "c6519894313fa6e21f0a5c0f5dea560d7b80df83",
         "error": ""
       },
       "gitee": {
@@ -356,7 +356,7 @@
         "url": "https://github.com/flyfish-dev/file-viewer-svelte-full",
         "branch": "main",
         "ok": true,
-        "hash": "5f4de49269b8395ae159378b46c62d69f12c86f0",
+        "hash": "63be57669ba43011fad7e578f73cceebdc2c275e",
         "error": ""
       },
       "gitee": {
@@ -371,624 +371,624 @@
   "npmPackages": [
     {
       "packageName": "@file-viewer/core",
-      "expectedVersion": "3.3.7",
-      "publishedVersion": "3.3.7",
+      "expectedVersion": "3.4.0",
+      "publishedVersion": "3.4.0",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/asset-installer",
-      "expectedVersion": "3.3.7",
-      "publishedVersion": "3.3.7",
+      "expectedVersion": "3.4.0",
+      "publishedVersion": "3.4.0",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/assets-cad",
-      "expectedVersion": "3.3.7",
-      "publishedVersion": "3.3.7",
+      "expectedVersion": "3.4.0",
+      "publishedVersion": "3.4.0",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/assets-typst",
-      "expectedVersion": "3.3.7",
-      "publishedVersion": "3.3.7",
+      "expectedVersion": "3.4.0",
+      "publishedVersion": "3.4.0",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/assets-model",
-      "expectedVersion": "3.3.7",
-      "publishedVersion": "3.3.7",
+      "expectedVersion": "3.4.0",
+      "publishedVersion": "3.4.0",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/assets-drawing",
-      "expectedVersion": "3.3.7",
-      "publishedVersion": "3.3.7",
+      "expectedVersion": "3.4.0",
+      "publishedVersion": "3.4.0",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/assets-iwork",
-      "expectedVersion": "3.3.7",
-      "publishedVersion": "3.3.7",
+      "expectedVersion": "3.4.0",
+      "publishedVersion": "3.4.0",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/assets-ppt",
-      "expectedVersion": "3.3.7",
-      "publishedVersion": "3.3.7",
+      "expectedVersion": "3.4.0",
+      "publishedVersion": "3.4.0",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/assets-hangul",
-      "expectedVersion": "3.3.7",
-      "publishedVersion": "3.3.7",
+      "expectedVersion": "3.4.0",
+      "publishedVersion": "3.4.0",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/assets-wordperfect",
-      "expectedVersion": "3.3.7",
-      "publishedVersion": "3.3.7",
+      "expectedVersion": "3.4.0",
+      "publishedVersion": "3.4.0",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/assets-chm",
-      "expectedVersion": "3.3.7",
-      "publishedVersion": "3.3.7",
+      "expectedVersion": "3.4.0",
+      "publishedVersion": "3.4.0",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/assets-data",
-      "expectedVersion": "3.3.7",
-      "publishedVersion": "3.3.7",
+      "expectedVersion": "3.4.0",
+      "publishedVersion": "3.4.0",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/assets-design",
-      "expectedVersion": "3.3.7",
-      "publishedVersion": "3.3.7",
+      "expectedVersion": "3.4.0",
+      "publishedVersion": "3.4.0",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/thumbnail",
-      "expectedVersion": "3.3.7",
-      "publishedVersion": "3.3.7",
+      "expectedVersion": "3.4.0",
+      "publishedVersion": "3.4.0",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "file-viewer-copy-assets",
-      "expectedVersion": "3.3.7",
-      "publishedVersion": "3.3.7",
+      "expectedVersion": "3.4.0",
+      "publishedVersion": "3.4.0",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/assets-standard",
-      "expectedVersion": "3.3.7",
-      "publishedVersion": "3.3.7",
+      "expectedVersion": "3.4.0",
+      "publishedVersion": "3.4.0",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/cli",
-      "expectedVersion": "3.3.7",
-      "publishedVersion": "3.3.7",
+      "expectedVersion": "3.4.0",
+      "publishedVersion": "3.4.0",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/capability-pdf-identity-repair",
-      "expectedVersion": "3.3.7",
-      "publishedVersion": "3.3.7",
+      "expectedVersion": "3.4.0",
+      "publishedVersion": "3.4.0",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/capability-pptx-charts",
-      "expectedVersion": "3.3.7",
-      "publishedVersion": "3.3.7",
+      "expectedVersion": "3.4.0",
+      "publishedVersion": "3.4.0",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/capability-mermaid",
-      "expectedVersion": "3.3.7",
-      "publishedVersion": "3.3.7",
+      "expectedVersion": "3.4.0",
+      "publishedVersion": "3.4.0",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/capability-midi",
-      "expectedVersion": "3.3.7",
-      "publishedVersion": "3.3.7",
+      "expectedVersion": "3.4.0",
+      "publishedVersion": "3.4.0",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/capability-rtf",
-      "expectedVersion": "3.3.7",
-      "publishedVersion": "3.3.7",
+      "expectedVersion": "3.4.0",
+      "publishedVersion": "3.4.0",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/capability-streaming-media",
-      "expectedVersion": "3.3.7",
-      "publishedVersion": "3.3.7",
+      "expectedVersion": "3.4.0",
+      "publishedVersion": "3.4.0",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/capability-text-tools",
-      "expectedVersion": "3.3.7",
-      "publishedVersion": "3.3.7",
+      "expectedVersion": "3.4.0",
+      "publishedVersion": "3.4.0",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/capability-drawio-official",
-      "expectedVersion": "3.3.7",
-      "publishedVersion": "3.3.7",
+      "expectedVersion": "3.4.0",
+      "publishedVersion": "3.4.0",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/renderer-pdf",
-      "expectedVersion": "3.3.7",
-      "publishedVersion": "3.3.7",
+      "expectedVersion": "3.4.0",
+      "publishedVersion": "3.4.0",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/renderer-ofd",
-      "expectedVersion": "3.3.7",
-      "publishedVersion": "3.3.7",
+      "expectedVersion": "3.4.0",
+      "publishedVersion": "3.4.0",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/renderer-presentation",
-      "expectedVersion": "3.3.7",
-      "publishedVersion": "3.3.7",
+      "expectedVersion": "3.4.0",
+      "publishedVersion": "3.4.0",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/renderer-pptx",
-      "expectedVersion": "3.3.7",
-      "publishedVersion": "3.3.7",
+      "expectedVersion": "3.4.0",
+      "publishedVersion": "3.4.0",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/renderer-ppt",
-      "expectedVersion": "3.3.7",
-      "publishedVersion": "3.3.7",
+      "expectedVersion": "3.4.0",
+      "publishedVersion": "3.4.0",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/doc",
-      "expectedVersion": "3.3.7",
-      "publishedVersion": "3.3.7",
+      "expectedVersion": "3.4.0",
+      "publishedVersion": "3.4.0",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/renderer-word",
-      "expectedVersion": "3.3.7",
-      "publishedVersion": "3.3.7",
+      "expectedVersion": "3.4.0",
+      "publishedVersion": "3.4.0",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/renderer-spreadsheet",
-      "expectedVersion": "3.3.7",
-      "publishedVersion": "3.3.7",
+      "expectedVersion": "3.4.0",
+      "publishedVersion": "3.4.0",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/renderer-drawing",
-      "expectedVersion": "3.3.7",
-      "publishedVersion": "3.3.7",
+      "expectedVersion": "3.4.0",
+      "publishedVersion": "3.4.0",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/renderer-iwork",
-      "expectedVersion": "3.3.7",
-      "publishedVersion": "3.3.7",
+      "expectedVersion": "3.4.0",
+      "publishedVersion": "3.4.0",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/renderer-wordperfect",
-      "expectedVersion": "3.3.7",
-      "publishedVersion": "3.3.7",
+      "expectedVersion": "3.4.0",
+      "publishedVersion": "3.4.0",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/renderer-hangul",
-      "expectedVersion": "3.3.7",
-      "publishedVersion": "3.3.7",
+      "expectedVersion": "3.4.0",
+      "publishedVersion": "3.4.0",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/renderer-3d",
-      "expectedVersion": "3.3.7",
-      "publishedVersion": "3.3.7",
+      "expectedVersion": "3.4.0",
+      "publishedVersion": "3.4.0",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/renderer-mindmap",
-      "expectedVersion": "3.3.7",
-      "publishedVersion": "3.3.7",
+      "expectedVersion": "3.4.0",
+      "publishedVersion": "3.4.0",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/renderer-cad",
-      "expectedVersion": "3.3.7",
-      "publishedVersion": "3.3.7",
+      "expectedVersion": "3.4.0",
+      "publishedVersion": "3.4.0",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/renderer-typst",
-      "expectedVersion": "3.3.7",
-      "publishedVersion": "3.3.7",
+      "expectedVersion": "3.4.0",
+      "publishedVersion": "3.4.0",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/renderer-archive",
-      "expectedVersion": "3.3.7",
-      "publishedVersion": "3.3.7",
+      "expectedVersion": "3.4.0",
+      "publishedVersion": "3.4.0",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/renderer-chm",
-      "expectedVersion": "3.3.7",
-      "publishedVersion": "3.3.7",
+      "expectedVersion": "3.4.0",
+      "publishedVersion": "3.4.0",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/renderer-email",
-      "expectedVersion": "3.3.7",
-      "publishedVersion": "3.3.7",
+      "expectedVersion": "3.4.0",
+      "publishedVersion": "3.4.0",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/renderer-epub",
-      "expectedVersion": "3.3.7",
-      "publishedVersion": "3.3.7",
+      "expectedVersion": "3.4.0",
+      "publishedVersion": "3.4.0",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/renderer-text",
-      "expectedVersion": "3.3.7",
-      "publishedVersion": "3.3.7",
+      "expectedVersion": "3.4.0",
+      "publishedVersion": "3.4.0",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/renderer-image",
-      "expectedVersion": "3.3.7",
-      "publishedVersion": "3.3.7",
+      "expectedVersion": "3.4.0",
+      "publishedVersion": "3.4.0",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/renderer-dicom",
-      "expectedVersion": "3.3.7",
-      "publishedVersion": "3.3.7",
+      "expectedVersion": "3.4.0",
+      "publishedVersion": "3.4.0",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/renderer-signature",
-      "expectedVersion": "3.3.7",
-      "publishedVersion": "3.3.7",
+      "expectedVersion": "3.4.0",
+      "publishedVersion": "3.4.0",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/renderer-media",
-      "expectedVersion": "3.3.7",
-      "publishedVersion": "3.3.7",
+      "expectedVersion": "3.4.0",
+      "publishedVersion": "3.4.0",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/renderer-geo",
-      "expectedVersion": "3.3.7",
-      "publishedVersion": "3.3.7",
+      "expectedVersion": "3.4.0",
+      "publishedVersion": "3.4.0",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/renderer-design",
-      "expectedVersion": "3.3.7",
-      "publishedVersion": "3.3.7",
+      "expectedVersion": "3.4.0",
+      "publishedVersion": "3.4.0",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/renderer-data",
-      "expectedVersion": "3.3.7",
-      "publishedVersion": "3.3.7",
+      "expectedVersion": "3.4.0",
+      "publishedVersion": "3.4.0",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/renderer-binary",
-      "expectedVersion": "3.3.7",
-      "publishedVersion": "3.3.7",
+      "expectedVersion": "3.4.0",
+      "publishedVersion": "3.4.0",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/eda-layout",
-      "expectedVersion": "3.3.7",
-      "publishedVersion": "3.3.7",
+      "expectedVersion": "3.4.0",
+      "publishedVersion": "3.4.0",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/eda-orcad",
-      "expectedVersion": "3.3.7",
-      "publishedVersion": "3.3.7",
+      "expectedVersion": "3.4.0",
+      "publishedVersion": "3.4.0",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/geometry-engine",
-      "expectedVersion": "3.3.7",
-      "publishedVersion": "3.3.7",
+      "expectedVersion": "3.4.0",
+      "publishedVersion": "3.4.0",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/renderer-eda",
-      "expectedVersion": "3.3.7",
-      "publishedVersion": "3.3.7",
+      "expectedVersion": "3.4.0",
+      "publishedVersion": "3.4.0",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/pptx",
-      "expectedVersion": "3.3.7",
-      "publishedVersion": "3.3.7",
+      "expectedVersion": "3.4.0",
+      "publishedVersion": "3.4.0",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/preset-all",
-      "expectedVersion": "3.3.7",
-      "publishedVersion": "3.3.7",
+      "expectedVersion": "3.4.0",
+      "publishedVersion": "3.4.0",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/preset-lite",
-      "expectedVersion": "3.3.7",
-      "publishedVersion": "3.3.7",
+      "expectedVersion": "3.4.0",
+      "publishedVersion": "3.4.0",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/preset-standard",
-      "expectedVersion": "3.3.7",
-      "publishedVersion": "3.3.7",
+      "expectedVersion": "3.4.0",
+      "publishedVersion": "3.4.0",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/preset-office",
-      "expectedVersion": "3.3.7",
-      "publishedVersion": "3.3.7",
+      "expectedVersion": "3.4.0",
+      "publishedVersion": "3.4.0",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/preset-engineering",
-      "expectedVersion": "3.3.7",
-      "publishedVersion": "3.3.7",
+      "expectedVersion": "3.4.0",
+      "publishedVersion": "3.4.0",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/vite-plugin",
-      "expectedVersion": "3.3.7",
-      "publishedVersion": "3.3.7",
+      "expectedVersion": "3.4.0",
+      "publishedVersion": "3.4.0",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@flyfish-group/file-viewer3",
-      "expectedVersion": "3.3.7",
-      "publishedVersion": "3.3.7",
+      "expectedVersion": "3.4.0",
+      "publishedVersion": "3.4.0",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "file-viewer3",
-      "expectedVersion": "3.3.7",
-      "publishedVersion": "3.3.7",
+      "expectedVersion": "3.4.0",
+      "publishedVersion": "3.4.0",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@flyfish-group/file-viewer",
-      "expectedVersion": "3.3.7",
-      "publishedVersion": "3.3.7",
+      "expectedVersion": "3.4.0",
+      "publishedVersion": "3.4.0",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@flyfish-group/file-viewer-web",
-      "expectedVersion": "3.3.7",
-      "publishedVersion": "3.3.7",
+      "expectedVersion": "3.4.0",
+      "publishedVersion": "3.4.0",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@flyfish-group/file-viewer-react",
-      "expectedVersion": "3.3.7",
-      "publishedVersion": "3.3.7",
+      "expectedVersion": "3.4.0",
+      "publishedVersion": "3.4.0",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "msdoc-viewer",
-      "expectedVersion": "0.2.19",
-      "publishedVersion": "0.2.19",
+      "expectedVersion": "0.2.20",
+      "publishedVersion": "0.2.20",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "create-file-viewer",
-      "expectedVersion": "3.3.7",
-      "publishedVersion": "3.3.7",
+      "expectedVersion": "3.4.0",
+      "publishedVersion": "3.4.0",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "file-viewer-cli",
-      "expectedVersion": "3.3.7",
-      "publishedVersion": "3.3.7",
+      "expectedVersion": "3.4.0",
+      "publishedVersion": "3.4.0",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/web",
-      "expectedVersion": "3.3.7",
-      "publishedVersion": "3.3.7",
+      "expectedVersion": "3.4.0",
+      "publishedVersion": "3.4.0",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/web-full",
-      "expectedVersion": "3.3.7",
-      "publishedVersion": "3.3.7",
+      "expectedVersion": "3.4.0",
+      "publishedVersion": "3.4.0",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/vue3",
-      "expectedVersion": "3.3.7",
-      "publishedVersion": "3.3.7",
+      "expectedVersion": "3.4.0",
+      "publishedVersion": "3.4.0",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/vue3-full",
-      "expectedVersion": "3.3.7",
-      "publishedVersion": "3.3.7",
+      "expectedVersion": "3.4.0",
+      "publishedVersion": "3.4.0",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/vue2.7",
-      "expectedVersion": "3.3.7",
-      "publishedVersion": "3.3.7",
+      "expectedVersion": "3.4.0",
+      "publishedVersion": "3.4.0",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/vue2.7-full",
-      "expectedVersion": "3.3.7",
-      "publishedVersion": "3.3.7",
+      "expectedVersion": "3.4.0",
+      "publishedVersion": "3.4.0",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/vue2.6",
-      "expectedVersion": "3.3.7",
-      "publishedVersion": "3.3.7",
+      "expectedVersion": "3.4.0",
+      "publishedVersion": "3.4.0",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/vue2.6-full",
-      "expectedVersion": "3.3.7",
-      "publishedVersion": "3.3.7",
+      "expectedVersion": "3.4.0",
+      "publishedVersion": "3.4.0",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/react",
-      "expectedVersion": "3.3.7",
-      "publishedVersion": "3.3.7",
+      "expectedVersion": "3.4.0",
+      "publishedVersion": "3.4.0",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/react-full",
-      "expectedVersion": "3.3.7",
-      "publishedVersion": "3.3.7",
+      "expectedVersion": "3.4.0",
+      "publishedVersion": "3.4.0",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/react-legacy",
-      "expectedVersion": "3.3.7",
-      "publishedVersion": "3.3.7",
+      "expectedVersion": "3.4.0",
+      "publishedVersion": "3.4.0",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/react-legacy-full",
-      "expectedVersion": "3.3.7",
-      "publishedVersion": "3.3.7",
+      "expectedVersion": "3.4.0",
+      "publishedVersion": "3.4.0",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/jquery",
-      "expectedVersion": "3.3.7",
-      "publishedVersion": "3.3.7",
+      "expectedVersion": "3.4.0",
+      "publishedVersion": "3.4.0",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/jquery-full",
-      "expectedVersion": "3.3.7",
-      "publishedVersion": "3.3.7",
+      "expectedVersion": "3.4.0",
+      "publishedVersion": "3.4.0",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/svelte",
-      "expectedVersion": "3.3.7",
-      "publishedVersion": "3.3.7",
+      "expectedVersion": "3.4.0",
+      "publishedVersion": "3.4.0",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/svelte-full",
-      "expectedVersion": "3.3.7",
-      "publishedVersion": "3.3.7",
+      "expectedVersion": "3.4.0",
+      "publishedVersion": "3.4.0",
       "ok": true,
       "error": ""
     }
