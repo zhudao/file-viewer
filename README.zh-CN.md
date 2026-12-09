@@ -107,9 +107,9 @@
 
 ## 在线效果
 
-[狐狸模型作者与许可](https://demo.file-viewer.app/example/licenses/fox/NOTICE.txt)。
+打开 [在线 Demo](https://demo.file-viewer.app/) 即可使用上图中的产品工作台，体验悬浮工具栏、从文件名展开的样例库、本地最近打开记录、明暗主题、移动端的“更多”入口，以及仅在文档容器内滚动的沉浸画布。内置样例覆盖 Word、Excel、二进制 PPT、PPTX、PDF/OFD、DWG、STEP、压缩包、邮件和其余已注册矩阵。也可以上传脱敏文件或粘贴 URL。
 
-打开 [demo.file-viewer.app](https://demo.file-viewer.app) 即可使用上图中的产品工作台：固定玻璃工具栏、点击文件名展开的样例库、本地最近打开记录、明暗主题、移动端单一“更多”入口，以及只让文档容器滚动的沉浸画布。内置样例覆盖 Word、Excel、二进制 PPT、PPTX、PDF/OFD、DWG、STEP、压缩包、邮件和其余已注册矩阵；也可以上传脱敏文件或粘贴 URL。
+[狐狸模型作者与许可](https://demo.file-viewer.app/example/licenses/fox/NOTICE.txt)。
 
 ## 浏览器兼容矩阵
 
@@ -791,9 +791,9 @@ File Viewer 自有源码保持 Apache-2.0 开源，部分运行时依赖采用�
 感谢你对 File Viewer 兼容性修复、文档完善和持续发布工作的支持。
 
 <p align="center">
-  <img src="docs/public/_media/sponsors/sponsors.svg" width="320" alt="项目赞助者 @p4535992 和 @jtianling" />
+  <img src="docs/public/_media/sponsors/sponsors.svg?v=0f5d5653294e" width="320" alt="项目赞助者 @p4535992 和 monkeys.im" />
   <br />
-  <sub><a href="https://github.com/p4535992">@p4535992</a> · <a href="https://github.com/jtianling">@jtianling</a></sub>
+  <sub><a href="https://github.com/p4535992">@p4535992</a> · <a href="https://monkeys.im">monkeys.im</a></sub>
 </p>
 
 国内赞赏、联系与商业支持请使用 [官方支持入口](https://dev.flyfish.group/shop)。

@@ -45,6 +45,8 @@ For fixes and package versions, see the [changelog](CHANGELOG.md).
 
 ## Live Demo
 
+Open the [live demo](https://demo.file-viewer.app/) to try a sample, open a local file, or paste a file URL.
+
 [Fox model credits and license](https://demo.file-viewer.app/example/licenses/fox/NOTICE.txt).
 
 ## Browser Compatibility
@@ -163,9 +165,9 @@ Maintenance is supported through [GitHub Sponsors](https://github.com/sponsors/w
 ### Thanks to Our Sponsors
 
 <p align="center">
-  <img src="docs/public/_media/sponsors/sponsors.svg" width="320" alt="Project sponsors @p4535992 and @jtianling">
+  <img src="docs/public/_media/sponsors/sponsors.svg?v=0f5d5653294e" width="320" alt="Project sponsors @p4535992 and monkeys.im">
   <br>
-  <sub><a href="https://github.com/p4535992">@p4535992</a> · <a href="https://github.com/jtianling">@jtianling</a></sub>
+  <sub><a href="https://github.com/p4535992">@p4535992</a> · <a href="https://monkeys.im">monkeys.im</a></sub>
 </p>
 
 ## Star History
