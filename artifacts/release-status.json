@@ -1,30 +1,30 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-08T03:24:42.977Z",
-  "version": "3.4.0",
+  "generatedAt": "2026-12-15T06:24:12.811Z",
+  "version": "3.4.1",
   "sourcePolicy": "private-complete-original-workspace",
   "openSourcePolicy": "public-open-source-main-repository",
   "sourceBaseline": {
     "repository": "https://git.flyfish.dev/flyfish-group/file-viewer.git",
     "branch": "main",
     "policy": "private-complete-original-workspace",
-    "authoritativeCommit": "932290b12f179221065dae151738559372c7ecfa",
+    "authoritativeCommit": "bbc40e0d494d5b6bad4b448566291f66c5d3746f",
     "localBranch": "main",
-    "localCommit": "932290b12f179221065dae151738559372c7ecfa",
+    "localCommit": "bbc40e0d494d5b6bad4b448566291f66c5d3746f",
     "inSync": true,
     "note": "Private Gitea main is the complete original aggregate workspace. The local checkout branch is only the execution context and can be transitional during branch cutover."
   },
   "local": {
     "branch": "main",
-    "commit": "932290b12f179221065dae151738559372c7ecfa",
-    "shortCommit": "932290b12",
+    "commit": "bbc40e0d494d5b6bad4b448566291f66c5d3746f",
+    "shortCommit": "bbc40e0d4",
     "dirty": false
   },
   "sourceRemote": {
     "url": "https://git.flyfish.dev/flyfish-group/file-viewer.git",
     "branch": "main",
     "ok": true,
-    "hash": "932290b12f179221065dae151738559372c7ecfa",
+    "hash": "bbc40e0d494d5b6bad4b448566291f66c5d3746f",
     "error": ""
   },
   "openSourceMain": {
@@ -32,7 +32,7 @@
       "url": "https://github.com/flyfish-dev/file-viewer",
       "branch": "main",
       "ok": true,
-      "hash": "9b2e86798a092ecf97e7eef38d2c946109c273be",
+      "hash": "76f862c2e096329629da365fe7bc9b0ac6eb6c6c",
       "error": ""
     },
     "gitee": {
@@ -45,15 +45,15 @@
     "inSync": false,
     "syncMode": "stale",
     "treeChecked": true,
-    "referenceTree": "eee74701dd52436183e8b7dc888b3cf0e49a091d",
+    "referenceTree": "914acb64b940a500abfe14334b413df4b8c4afac",
     "giteeTree": "dea9c935aefae52bdd7d61096092600fa128dd74",
     "treeError": "",
     "reportHashNote": "The open-source main repository mirrors the current public source tree and records the private source commit in the public commit body for traceability. The observed remote hash can trail until that mirror commit is pushed. Gitee can intentionally use a shallow snapshot commit; inSync is true when the file tree matches even if commit hashes differ. Use pnpm audit:ecosystem-status for live remote heads."
   },
   "githubRelease": {
     "ok": true,
-    "tag": "v3.4.0",
-    "url": "https://github.com/flyfish-dev/file-viewer/releases/tag/v3.4.0",
+    "tag": "v3.4.1",
+    "url": "https://github.com/flyfish-dev/file-viewer/releases/tag/v3.4.1",
     "assetCount": 100,
     "hasManifest": true,
     "hasStatus": true,
@@ -68,7 +68,7 @@
         "url": "https://github.com/flyfish-dev/file-viewer-core",
         "branch": "main",
         "ok": true,
-        "hash": "b5d4d51b00337b471004dd97626520cedd391802",
+        "hash": "071be63acfebd6a2d88fc14ff7d0378323a5985d",
         "error": ""
       },
       "gitee": {
@@ -76,7 +76,7 @@
         "branch": "main",
         "ok": false,
         "hash": "",
-        "error": "remote: [session-id] 404 not found!\nfatal: repository 'https://gitee.com/flyfish-dev/file-viewer-core/' not found"
+        "error": "error: unable to read askpass response from '/usr/bin/false'\nfatal: could not read Username for 'https://gitee.com': terminal prompts disabled"
       }
     },
     {
@@ -86,7 +86,7 @@
         "url": "https://github.com/flyfish-dev/file-viewer-web",
         "branch": "main",
         "ok": true,
-        "hash": "2dfa7a70943236c18ecfa2567841f9fd7f112c34",
+        "hash": "731c4985496e996a3052bab4d52031fe1ce973c1",
         "error": ""
       },
       "gitee": {
@@ -94,7 +94,7 @@
         "branch": "main",
         "ok": false,
         "hash": "",
-        "error": "remote: [session-id] 404 not found!\nfatal: repository 'https://gitee.com/flyfish-dev/file-viewer-web/' not found"
+        "error": "error: unable to read askpass response from '/usr/bin/false'\nfatal: could not read Username for 'https://gitee.com': terminal prompts disabled"
       }
     },
     {
@@ -104,7 +104,7 @@
         "url": "https://github.com/flyfish-dev/file-viewer-web-full",
         "branch": "main",
         "ok": true,
-        "hash": "d1d873b0dab60e632594ccfc4ada82e24d99a74a",
+        "hash": "c14adb57d7d1d01b53dd7aad0fc3246b9f60b1ea",
         "error": ""
       },
       "gitee": {
@@ -112,7 +112,7 @@
         "branch": "main",
         "ok": false,
         "hash": "",
-        "error": "remote: [session-id] 404 not found!\nfatal: repository 'https://gitee.com/flyfish-dev/file-viewer-web-full/' not found"
+        "error": "error: unable to read askpass response from '/usr/bin/false'\nfatal: could not read Username for 'https://gitee.com': terminal prompts disabled"
       }
     },
     {
@@ -122,7 +122,7 @@
         "url": "https://github.com/flyfish-dev/file-viewer-vue3",
         "branch": "main",
         "ok": true,
-        "hash": "769e40c37972f302e513c14f8f3379e36ee9621c",
+        "hash": "be736ff74243984a903869f92afa2c154e431148",
         "error": ""
       },
       "gitee": {
@@ -130,7 +130,7 @@
         "branch": "main",
         "ok": false,
         "hash": "",
-        "error": "remote: [session-id] 404 not found!\nfatal: repository 'https://gitee.com/flyfish-dev/file-viewer-vue3/' not found"
+        "error": "error: unable to read askpass response from '/usr/bin/false'\nfatal: could not read Username for 'https://gitee.com': terminal prompts disabled"
       }
     },
     {
@@ -140,7 +140,7 @@
         "url": "https://github.com/flyfish-dev/file-viewer-vue3-full",
         "branch": "main",
         "ok": true,
-        "hash": "7ddd5374b4221fdc7030937bdd462e24ff2ff83e",
+        "hash": "0b6b05c823962c60c3bcc3dcc3035fd4cb730f18",
         "error": ""
       },
       "gitee": {
@@ -148,7 +148,7 @@
         "branch": "main",
         "ok": false,
         "hash": "",
-        "error": "remote: [session-id] 404 not found!\nfatal: repository 'https://gitee.com/flyfish-dev/file-viewer-vue3-full/' not found"
+        "error": "error: unable to read askpass response from '/usr/bin/false'\nfatal: could not read Username for 'https://gitee.com': terminal prompts disabled"
       }
     },
     {
@@ -158,7 +158,7 @@
         "url": "https://github.com/flyfish-dev/file-viewer-vue2.7",
         "branch": "main",
         "ok": true,
-        "hash": "82c7a825f461dc4686ce6ccf8a1ee989dd0b3548",
+        "hash": "7cdc1a76aea96e674500899fad8cc0494d0c2c3c",
         "error": ""
       },
       "gitee": {
@@ -166,7 +166,7 @@
         "branch": "main",
         "ok": false,
         "hash": "",
-        "error": "remote: [session-id] 404 not found!\nfatal: repository 'https://gitee.com/flyfish-dev/file-viewer-vue2.7/' not found"
+        "error": "error: unable to read askpass response from '/usr/bin/false'\nfatal: could not read Username for 'https://gitee.com': terminal prompts disabled"
       }
     },
     {
@@ -176,7 +176,7 @@
         "url": "https://github.com/flyfish-dev/file-viewer-vue2.7-full",
         "branch": "main",
         "ok": true,
-        "hash": "9294f55c3102d6589a5289810c33d2c7170293fe",
+        "hash": "119b0cd23b07c345be9afd68953f25edeae62fad",
         "error": ""
       },
       "gitee": {
@@ -184,7 +184,7 @@
         "branch": "main",
         "ok": false,
         "hash": "",
-        "error": "remote: [session-id] 404 not found!\nfatal: repository 'https://gitee.com/flyfish-dev/file-viewer-vue2.7-full/' not found"
+        "error": "error: unable to read askpass response from '/usr/bin/false'\nfatal: could not read Username for 'https://gitee.com': terminal prompts disabled"
       }
     },
     {
@@ -194,7 +194,7 @@
         "url": "https://github.com/flyfish-dev/file-viewer-vue2.6",
         "branch": "main",
         "ok": true,
-        "hash": "3db926d18520c764156f95f56787895612b6549f",
+        "hash": "3d74a018e1967e218fcf7c7aac8156a977d2c067",
         "error": ""
       },
       "gitee": {
@@ -202,7 +202,7 @@
         "branch": "main",
         "ok": false,
         "hash": "",
-        "error": "remote: [session-id] 404 not found!\nfatal: repository 'https://gitee.com/flyfish-dev/file-viewer-vue2.6/' not found"
+        "error": "error: unable to read askpass response from '/usr/bin/false'\nfatal: could not read Username for 'https://gitee.com': terminal prompts disabled"
       }
     },
     {
@@ -212,7 +212,7 @@
         "url": "https://github.com/flyfish-dev/file-viewer-vue2.6-full",
         "branch": "main",
         "ok": true,
-        "hash": "a89dd7872ca5c285b572a4c4c14968dac11ffdb4",
+        "hash": "82f726577416fff3786238c9ae10939e1021c907",
         "error": ""
       },
       "gitee": {
@@ -220,7 +220,7 @@
         "branch": "main",
         "ok": false,
         "hash": "",
-        "error": "remote: [session-id] 404 not found!\nfatal: repository 'https://gitee.com/flyfish-dev/file-viewer-vue2.6-full/' not found"
+        "error": "error: unable to read askpass response from '/usr/bin/false'\nfatal: could not read Username for 'https://gitee.com': terminal prompts disabled"
       }
     },
     {
@@ -230,7 +230,7 @@
         "url": "https://github.com/flyfish-dev/file-viewer-react",
         "branch": "main",
         "ok": true,
-        "hash": "abcb2eba219ff97aceb25a0a6214df09f7f0f18e",
+        "hash": "aba7f50ca1c4b93b8a89891391fcf6f064ed602e",
         "error": ""
       },
       "gitee": {
@@ -238,7 +238,7 @@
         "branch": "main",
         "ok": false,
         "hash": "",
-        "error": "remote: [session-id] 404 not found!\nfatal: repository 'https://gitee.com/flyfish-dev/file-viewer-react/' not found"
+        "error": "error: unable to read askpass response from '/usr/bin/false'\nfatal: could not read Username for 'https://gitee.com': terminal prompts disabled"
       }
     },
     {
@@ -248,7 +248,7 @@
         "url": "https://github.com/flyfish-dev/file-viewer-react-full",
         "branch": "main",
         "ok": true,
-        "hash": "75e555f000a1714489915d2b96da3e22a999e857",
+        "hash": "955a03d042174e07c44f4c880d6253143489d568",
         "error": ""
       },
       "gitee": {
@@ -256,7 +256,7 @@
         "branch": "main",
         "ok": false,
         "hash": "",
-        "error": "remote: [session-id] 404 not found!\nfatal: repository 'https://gitee.com/flyfish-dev/file-viewer-react-full/' not found"
+        "error": "error: unable to read askpass response from '/usr/bin/false'\nfatal: could not read Username for 'https://gitee.com': terminal prompts disabled"
       }
     },
     {
@@ -266,7 +266,7 @@
         "url": "https://github.com/flyfish-dev/file-viewer-react-legacy",
         "branch": "main",
         "ok": true,
-        "hash": "fcb3faceafb072b24a12a81e75cf12849bd79dd1",
+        "hash": "f70426bd90d6d331b6f4dcf23215052d464e0756",
         "error": ""
       },
       "gitee": {
@@ -274,7 +274,7 @@
         "branch": "main",
         "ok": false,
         "hash": "",
-        "error": "remote: [session-id] 404 not found!\nfatal: repository 'https://gitee.com/flyfish-dev/file-viewer-react-legacy/' not found"
+        "error": "error: unable to read askpass response from '/usr/bin/false'\nfatal: could not read Username for 'https://gitee.com': terminal prompts disabled"
       }
     },
     {
@@ -284,7 +284,7 @@
         "url": "https://github.com/flyfish-dev/file-viewer-react-legacy-full",
         "branch": "main",
         "ok": true,
-        "hash": "e652d368b96d6947fd1c698fd62eaa0c9e5d2cf3",
+        "hash": "f7b64796c373cd0b06bc5fa089ff32bc5047fceb",
         "error": ""
       },
       "gitee": {
@@ -292,7 +292,7 @@
         "branch": "main",
         "ok": false,
         "hash": "",
-        "error": "remote: [session-id] 404 not found!\nfatal: repository 'https://gitee.com/flyfish-dev/file-viewer-react-legacy-full/' not found"
+        "error": "error: unable to read askpass response from '/usr/bin/false'\nfatal: could not read Username for 'https://gitee.com': terminal prompts disabled"
       }
     },
     {
@@ -302,7 +302,7 @@
         "url": "https://github.com/flyfish-dev/file-viewer-jquery",
         "branch": "main",
         "ok": true,
-        "hash": "047f8d45f962221ecdb9ed4f0077d8be01cd88bd",
+        "hash": "029a904932c43ecad337838fd552a80875141a35",
         "error": ""
       },
       "gitee": {
@@ -310,7 +310,7 @@
         "branch": "main",
         "ok": false,
         "hash": "",
-        "error": "remote: [session-id] 404 not found!\nfatal: repository 'https://gitee.com/flyfish-dev/file-viewer-jquery/' not found"
+        "error": "error: unable to read askpass response from '/usr/bin/false'\nfatal: could not read Username for 'https://gitee.com': terminal prompts disabled"
       }
     },
     {
@@ -320,7 +320,7 @@
         "url": "https://github.com/flyfish-dev/file-viewer-jquery-full",
         "branch": "main",
         "ok": true,
-        "hash": "a1e782908edb2cc51629d3ac7204bf0fabe8fffb",
+        "hash": "2c5944591d57bba1114cb315da3e933708112da8",
         "error": ""
       },
       "gitee": {
@@ -328,7 +328,7 @@
         "branch": "main",
         "ok": false,
         "hash": "",
-        "error": "remote: [session-id] 404 not found!\nfatal: repository 'https://gitee.com/flyfish-dev/file-viewer-jquery-full/' not found"
+        "error": "error: unable to read askpass response from '/usr/bin/false'\nfatal: could not read Username for 'https://gitee.com': terminal prompts disabled"
       }
     },
     {
@@ -338,7 +338,7 @@
         "url": "https://github.com/flyfish-dev/file-viewer-svelte",
         "branch": "main",
         "ok": true,
-        "hash": "c6519894313fa6e21f0a5c0f5dea560d7b80df83",
+        "hash": "feb67561b9ab003fe62904d8427851e1876389c7",
         "error": ""
       },
       "gitee": {
@@ -346,7 +346,7 @@
         "branch": "main",
         "ok": false,
         "hash": "",
-        "error": "remote: [session-id] 404 not found!\nfatal: repository 'https://gitee.com/flyfish-dev/file-viewer-svelte/' not found"
+        "error": "error: unable to read askpass response from '/usr/bin/false'\nfatal: could not read Username for 'https://gitee.com': terminal prompts disabled"
       }
     },
     {
@@ -356,7 +356,7 @@
         "url": "https://github.com/flyfish-dev/file-viewer-svelte-full",
         "branch": "main",
         "ok": true,
-        "hash": "63be57669ba43011fad7e578f73cceebdc2c275e",
+        "hash": "a7947b6db316ec6844d3674d6d0f7a32913c509c",
         "error": ""
       },
       "gitee": {
@@ -364,631 +364,631 @@
         "branch": "main",
         "ok": false,
         "hash": "",
-        "error": "remote: [session-id] 404 not found!\nfatal: repository 'https://gitee.com/flyfish-dev/file-viewer-svelte-full/' not found"
+        "error": "error: unable to read askpass response from '/usr/bin/false'\nfatal: could not read Username for 'https://gitee.com': terminal prompts disabled"
       }
     }
   ],
   "npmPackages": [
     {
       "packageName": "@file-viewer/core",
-      "expectedVersion": "3.4.0",
-      "publishedVersion": "3.4.0",
+      "expectedVersion": "3.4.1",
+      "publishedVersion": "3.4.1",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/asset-installer",
-      "expectedVersion": "3.4.0",
-      "publishedVersion": "3.4.0",
+      "expectedVersion": "3.4.1",
+      "publishedVersion": "3.4.1",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/assets-cad",
-      "expectedVersion": "3.4.0",
-      "publishedVersion": "3.4.0",
+      "expectedVersion": "3.4.1",
+      "publishedVersion": "3.4.1",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/assets-typst",
-      "expectedVersion": "3.4.0",
-      "publishedVersion": "3.4.0",
+      "expectedVersion": "3.4.1",
+      "publishedVersion": "3.4.1",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/assets-model",
-      "expectedVersion": "3.4.0",
-      "publishedVersion": "3.4.0",
+      "expectedVersion": "3.4.1",
+      "publishedVersion": "3.4.1",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/assets-drawing",
-      "expectedVersion": "3.4.0",
-      "publishedVersion": "3.4.0",
+      "expectedVersion": "3.4.1",
+      "publishedVersion": "3.4.1",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/assets-iwork",
-      "expectedVersion": "3.4.0",
-      "publishedVersion": "3.4.0",
+      "expectedVersion": "3.4.1",
+      "publishedVersion": "3.4.1",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/assets-ppt",
-      "expectedVersion": "3.4.0",
-      "publishedVersion": "3.4.0",
+      "expectedVersion": "3.4.1",
+      "publishedVersion": "3.4.1",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/assets-hangul",
-      "expectedVersion": "3.4.0",
-      "publishedVersion": "3.4.0",
+      "expectedVersion": "3.4.1",
+      "publishedVersion": "3.4.1",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/assets-wordperfect",
-      "expectedVersion": "3.4.0",
-      "publishedVersion": "3.4.0",
+      "expectedVersion": "3.4.1",
+      "publishedVersion": "3.4.1",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/assets-chm",
-      "expectedVersion": "3.4.0",
-      "publishedVersion": "3.4.0",
+      "expectedVersion": "3.4.1",
+      "publishedVersion": "3.4.1",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/assets-data",
-      "expectedVersion": "3.4.0",
-      "publishedVersion": "3.4.0",
+      "expectedVersion": "3.4.1",
+      "publishedVersion": "3.4.1",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/assets-design",
-      "expectedVersion": "3.4.0",
-      "publishedVersion": "3.4.0",
+      "expectedVersion": "3.4.1",
+      "publishedVersion": "3.4.1",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/thumbnail",
-      "expectedVersion": "3.4.0",
-      "publishedVersion": "3.4.0",
+      "expectedVersion": "3.4.1",
+      "publishedVersion": "3.4.1",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "file-viewer-copy-assets",
-      "expectedVersion": "3.4.0",
-      "publishedVersion": "3.4.0",
+      "expectedVersion": "3.4.1",
+      "publishedVersion": "3.4.1",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/assets-standard",
-      "expectedVersion": "3.4.0",
-      "publishedVersion": "3.4.0",
+      "expectedVersion": "3.4.1",
+      "publishedVersion": "3.4.1",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/cli",
-      "expectedVersion": "3.4.0",
-      "publishedVersion": "3.4.0",
+      "expectedVersion": "3.4.1",
+      "publishedVersion": "3.4.1",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/capability-pdf-identity-repair",
-      "expectedVersion": "3.4.0",
-      "publishedVersion": "3.4.0",
+      "expectedVersion": "3.4.1",
+      "publishedVersion": "3.4.1",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/capability-pptx-charts",
-      "expectedVersion": "3.4.0",
-      "publishedVersion": "3.4.0",
+      "expectedVersion": "3.4.1",
+      "publishedVersion": "3.4.1",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/capability-mermaid",
-      "expectedVersion": "3.4.0",
-      "publishedVersion": "3.4.0",
+      "expectedVersion": "3.4.1",
+      "publishedVersion": "3.4.1",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/capability-midi",
-      "expectedVersion": "3.4.0",
-      "publishedVersion": "3.4.0",
+      "expectedVersion": "3.4.1",
+      "publishedVersion": "3.4.1",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/capability-rtf",
-      "expectedVersion": "3.4.0",
-      "publishedVersion": "3.4.0",
+      "expectedVersion": "3.4.1",
+      "publishedVersion": "3.4.1",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/capability-streaming-media",
-      "expectedVersion": "3.4.0",
-      "publishedVersion": "3.4.0",
+      "expectedVersion": "3.4.1",
+      "publishedVersion": "3.4.1",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/capability-text-tools",
-      "expectedVersion": "3.4.0",
-      "publishedVersion": "3.4.0",
+      "expectedVersion": "3.4.1",
+      "publishedVersion": "3.4.1",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/capability-drawio-official",
-      "expectedVersion": "3.4.0",
-      "publishedVersion": "3.4.0",
+      "expectedVersion": "3.4.1",
+      "publishedVersion": "3.4.1",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/renderer-pdf",
-      "expectedVersion": "3.4.0",
-      "publishedVersion": "3.4.0",
+      "expectedVersion": "3.4.1",
+      "publishedVersion": "3.4.1",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/renderer-ofd",
-      "expectedVersion": "3.4.0",
-      "publishedVersion": "3.4.0",
+      "expectedVersion": "3.4.1",
+      "publishedVersion": "3.4.1",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/renderer-presentation",
-      "expectedVersion": "3.4.0",
-      "publishedVersion": "3.4.0",
+      "expectedVersion": "3.4.1",
+      "publishedVersion": "3.4.1",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/renderer-pptx",
-      "expectedVersion": "3.4.0",
-      "publishedVersion": "3.4.0",
+      "expectedVersion": "3.4.1",
+      "publishedVersion": "3.4.1",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/renderer-ppt",
-      "expectedVersion": "3.4.0",
-      "publishedVersion": "3.4.0",
+      "expectedVersion": "3.4.1",
+      "publishedVersion": "3.4.1",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/doc",
-      "expectedVersion": "3.4.0",
-      "publishedVersion": "3.4.0",
+      "expectedVersion": "3.4.1",
+      "publishedVersion": "3.4.1",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/renderer-word",
-      "expectedVersion": "3.4.0",
-      "publishedVersion": "3.4.0",
+      "expectedVersion": "3.4.1",
+      "publishedVersion": "3.4.1",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/renderer-spreadsheet",
-      "expectedVersion": "3.4.0",
-      "publishedVersion": "3.4.0",
+      "expectedVersion": "3.4.1",
+      "publishedVersion": "3.4.1",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/renderer-drawing",
-      "expectedVersion": "3.4.0",
-      "publishedVersion": "3.4.0",
+      "expectedVersion": "3.4.1",
+      "publishedVersion": "3.4.1",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/renderer-iwork",
-      "expectedVersion": "3.4.0",
-      "publishedVersion": "3.4.0",
+      "expectedVersion": "3.4.1",
+      "publishedVersion": "3.4.1",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/renderer-wordperfect",
-      "expectedVersion": "3.4.0",
-      "publishedVersion": "3.4.0",
+      "expectedVersion": "3.4.1",
+      "publishedVersion": "3.4.1",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/renderer-hangul",
-      "expectedVersion": "3.4.0",
-      "publishedVersion": "3.4.0",
+      "expectedVersion": "3.4.1",
+      "publishedVersion": "3.4.1",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/renderer-3d",
-      "expectedVersion": "3.4.0",
-      "publishedVersion": "3.4.0",
+      "expectedVersion": "3.4.1",
+      "publishedVersion": "3.4.1",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/renderer-mindmap",
-      "expectedVersion": "3.4.0",
-      "publishedVersion": "3.4.0",
+      "expectedVersion": "3.4.1",
+      "publishedVersion": "3.4.1",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/renderer-cad",
-      "expectedVersion": "3.4.0",
-      "publishedVersion": "3.4.0",
+      "expectedVersion": "3.4.1",
+      "publishedVersion": "3.4.1",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/renderer-typst",
-      "expectedVersion": "3.4.0",
-      "publishedVersion": "3.4.0",
+      "expectedVersion": "3.4.1",
+      "publishedVersion": "3.4.1",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/renderer-archive",
-      "expectedVersion": "3.4.0",
-      "publishedVersion": "3.4.0",
+      "expectedVersion": "3.4.1",
+      "publishedVersion": "3.4.1",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/renderer-chm",
-      "expectedVersion": "3.4.0",
-      "publishedVersion": "3.4.0",
+      "expectedVersion": "3.4.1",
+      "publishedVersion": "3.4.1",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/renderer-email",
-      "expectedVersion": "3.4.0",
-      "publishedVersion": "3.4.0",
+      "expectedVersion": "3.4.1",
+      "publishedVersion": "3.4.1",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/renderer-epub",
-      "expectedVersion": "3.4.0",
-      "publishedVersion": "3.4.0",
+      "expectedVersion": "3.4.1",
+      "publishedVersion": "3.4.1",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/renderer-text",
-      "expectedVersion": "3.4.0",
-      "publishedVersion": "3.4.0",
+      "expectedVersion": "3.4.1",
+      "publishedVersion": "3.4.1",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/renderer-image",
-      "expectedVersion": "3.4.0",
-      "publishedVersion": "3.4.0",
+      "expectedVersion": "3.4.1",
+      "publishedVersion": "3.4.1",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/renderer-dicom",
-      "expectedVersion": "3.4.0",
-      "publishedVersion": "3.4.0",
+      "expectedVersion": "3.4.1",
+      "publishedVersion": "3.4.1",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/renderer-signature",
-      "expectedVersion": "3.4.0",
-      "publishedVersion": "3.4.0",
+      "expectedVersion": "3.4.1",
+      "publishedVersion": "3.4.1",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/renderer-media",
-      "expectedVersion": "3.4.0",
-      "publishedVersion": "3.4.0",
+      "expectedVersion": "3.4.1",
+      "publishedVersion": "3.4.1",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/renderer-geo",
-      "expectedVersion": "3.4.0",
-      "publishedVersion": "3.4.0",
+      "expectedVersion": "3.4.1",
+      "publishedVersion": "3.4.1",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/renderer-design",
-      "expectedVersion": "3.4.0",
-      "publishedVersion": "3.4.0",
+      "expectedVersion": "3.4.1",
+      "publishedVersion": "3.4.1",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/renderer-data",
-      "expectedVersion": "3.4.0",
-      "publishedVersion": "3.4.0",
+      "expectedVersion": "3.4.1",
+      "publishedVersion": "3.4.1",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/renderer-binary",
-      "expectedVersion": "3.4.0",
-      "publishedVersion": "3.4.0",
+      "expectedVersion": "3.4.1",
+      "publishedVersion": "3.4.1",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/eda-layout",
-      "expectedVersion": "3.4.0",
-      "publishedVersion": "3.4.0",
+      "expectedVersion": "3.4.1",
+      "publishedVersion": "3.4.1",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/eda-orcad",
-      "expectedVersion": "3.4.0",
-      "publishedVersion": "3.4.0",
+      "expectedVersion": "3.4.1",
+      "publishedVersion": "3.4.1",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/geometry-engine",
-      "expectedVersion": "3.4.0",
-      "publishedVersion": "3.4.0",
+      "expectedVersion": "3.4.1",
+      "publishedVersion": "3.4.1",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/renderer-eda",
-      "expectedVersion": "3.4.0",
-      "publishedVersion": "3.4.0",
+      "expectedVersion": "3.4.1",
+      "publishedVersion": "3.4.1",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/pptx",
-      "expectedVersion": "3.4.0",
-      "publishedVersion": "3.4.0",
+      "expectedVersion": "3.4.1",
+      "publishedVersion": "3.4.1",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/preset-all",
-      "expectedVersion": "3.4.0",
-      "publishedVersion": "3.4.0",
+      "expectedVersion": "3.4.1",
+      "publishedVersion": "3.4.1",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/preset-lite",
-      "expectedVersion": "3.4.0",
-      "publishedVersion": "3.4.0",
+      "expectedVersion": "3.4.1",
+      "publishedVersion": "3.4.1",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/preset-standard",
-      "expectedVersion": "3.4.0",
-      "publishedVersion": "3.4.0",
+      "expectedVersion": "3.4.1",
+      "publishedVersion": "3.4.1",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/preset-office",
-      "expectedVersion": "3.4.0",
-      "publishedVersion": "3.4.0",
+      "expectedVersion": "3.4.1",
+      "publishedVersion": "3.4.1",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/preset-engineering",
-      "expectedVersion": "3.4.0",
-      "publishedVersion": "3.4.0",
+      "expectedVersion": "3.4.1",
+      "publishedVersion": "3.4.1",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/vite-plugin",
-      "expectedVersion": "3.4.0",
-      "publishedVersion": "3.4.0",
+      "expectedVersion": "3.4.1",
+      "publishedVersion": "3.4.1",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@flyfish-group/file-viewer3",
-      "expectedVersion": "3.4.0",
-      "publishedVersion": "3.4.0",
+      "expectedVersion": "3.4.1",
+      "publishedVersion": "3.4.1",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "file-viewer3",
-      "expectedVersion": "3.4.0",
-      "publishedVersion": "3.4.0",
+      "expectedVersion": "3.4.1",
+      "publishedVersion": "3.4.1",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@flyfish-group/file-viewer",
-      "expectedVersion": "3.4.0",
-      "publishedVersion": "3.4.0",
+      "expectedVersion": "3.4.1",
+      "publishedVersion": "3.4.1",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@flyfish-group/file-viewer-web",
-      "expectedVersion": "3.4.0",
-      "publishedVersion": "3.4.0",
+      "expectedVersion": "3.4.1",
+      "publishedVersion": "3.4.1",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@flyfish-group/file-viewer-react",
-      "expectedVersion": "3.4.0",
-      "publishedVersion": "3.4.0",
+      "expectedVersion": "3.4.1",
+      "publishedVersion": "3.4.1",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "msdoc-viewer",
-      "expectedVersion": "0.2.20",
-      "publishedVersion": "0.2.20",
+      "expectedVersion": "0.2.21",
+      "publishedVersion": "0.2.21",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "create-file-viewer",
-      "expectedVersion": "3.4.0",
-      "publishedVersion": "3.4.0",
+      "expectedVersion": "3.4.1",
+      "publishedVersion": "3.4.1",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "file-viewer-cli",
-      "expectedVersion": "3.4.0",
-      "publishedVersion": "3.4.0",
+      "expectedVersion": "3.4.1",
+      "publishedVersion": "3.4.1",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/web",
-      "expectedVersion": "3.4.0",
-      "publishedVersion": "3.4.0",
+      "expectedVersion": "3.4.1",
+      "publishedVersion": "3.4.1",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/web-full",
-      "expectedVersion": "3.4.0",
-      "publishedVersion": "3.4.0",
+      "expectedVersion": "3.4.1",
+      "publishedVersion": "3.4.1",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/vue3",
-      "expectedVersion": "3.4.0",
-      "publishedVersion": "3.4.0",
+      "expectedVersion": "3.4.1",
+      "publishedVersion": "3.4.1",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/vue3-full",
-      "expectedVersion": "3.4.0",
-      "publishedVersion": "3.4.0",
+      "expectedVersion": "3.4.1",
+      "publishedVersion": "3.4.1",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/vue2.7",
-      "expectedVersion": "3.4.0",
-      "publishedVersion": "3.4.0",
+      "expectedVersion": "3.4.1",
+      "publishedVersion": "3.4.1",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/vue2.7-full",
-      "expectedVersion": "3.4.0",
-      "publishedVersion": "3.4.0",
+      "expectedVersion": "3.4.1",
+      "publishedVersion": "3.4.1",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/vue2.6",
-      "expectedVersion": "3.4.0",
-      "publishedVersion": "3.4.0",
+      "expectedVersion": "3.4.1",
+      "publishedVersion": "3.4.1",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/vue2.6-full",
-      "expectedVersion": "3.4.0",
-      "publishedVersion": "3.4.0",
+      "expectedVersion": "3.4.1",
+      "publishedVersion": "3.4.1",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/react",
-      "expectedVersion": "3.4.0",
-      "publishedVersion": "3.4.0",
+      "expectedVersion": "3.4.1",
+      "publishedVersion": "3.4.1",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/react-full",
-      "expectedVersion": "3.4.0",
-      "publishedVersion": "3.4.0",
+      "expectedVersion": "3.4.1",
+      "publishedVersion": "3.4.1",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/react-legacy",
-      "expectedVersion": "3.4.0",
-      "publishedVersion": "3.4.0",
+      "expectedVersion": "3.4.1",
+      "publishedVersion": "3.4.1",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/react-legacy-full",
-      "expectedVersion": "3.4.0",
-      "publishedVersion": "3.4.0",
+      "expectedVersion": "3.4.1",
+      "publishedVersion": "3.4.1",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/jquery",
-      "expectedVersion": "3.4.0",
-      "publishedVersion": "3.4.0",
+      "expectedVersion": "3.4.1",
+      "publishedVersion": "3.4.1",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/jquery-full",
-      "expectedVersion": "3.4.0",
-      "publishedVersion": "3.4.0",
+      "expectedVersion": "3.4.1",
+      "publishedVersion": "3.4.1",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/svelte",
-      "expectedVersion": "3.4.0",
-      "publishedVersion": "3.4.0",
+      "expectedVersion": "3.4.1",
+      "publishedVersion": "3.4.1",
       "ok": true,
       "error": ""
     },
     {
       "packageName": "@file-viewer/svelte-full",
-      "expectedVersion": "3.4.0",
-      "publishedVersion": "3.4.0",
+      "expectedVersion": "3.4.1",
+      "publishedVersion": "3.4.1",
       "ok": true,
       "error": ""
     }

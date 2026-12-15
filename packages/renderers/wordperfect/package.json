@@ -1,6 +1,6 @@
 {
   "name": "@file-viewer/renderer-wordperfect",
-  "version": "3.4.0",
+  "version": "3.4.1",
   "private": false,
   "type": "module",
   "description": "Signature-routed WordPerfect renderer plugin for File Viewer with a libwpd WASM integration boundary.",
@@ -53,7 +53,9 @@
   },
   "files": [
     "dist",
-    "vendor/libwpd-src",
+    "vendor/libwpd-src/LICENSE.*.txt",
+    "vendor/libwpd-src/NATIVE_PROVENANCE.json",
+    "vendor/libwpd-src/PROVENANCE.md",
     "README.md",
     "README.en.md",
     "LICENSE",
@@ -66,7 +68,7 @@
     "type-check": "tsc -b tsconfig.json"
   },
   "dependencies": {
-    "@file-viewer/core": "workspace:3.4.0"
+    "@file-viewer/core": "workspace:3.4.1"
   },
   "devDependencies": {
     "esbuild": "^0.28.1",

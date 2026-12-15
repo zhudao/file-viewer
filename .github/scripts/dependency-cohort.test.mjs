@@ -46,6 +46,41 @@ test('cold Angular consumer pins coherent framework and tooling groups', () =>
 test('cold Angular consumer declares the reviewed Vite security runtime', () => {
   assert.equal(fixture.overrides['@angular/build'].vite, '8.3.4')
 })
+
+test('only frozen CAD sources are excluded from npm updates', () => {
+  const root = read('.github/dependabot.yml').split('  - package-ecosystem: npm')[1]
+  const block = root.match(/^    exclude-paths:\n((?:      - .+\n)+)/m)?.[1]
+  assert.equal(block, "      - 'packages/build-support/cad-source-snapshots/**'\n")
+  assert.match(root, /security-updates:\s+applies-to: security-updates\s+patterns:\s+- '\*'/)
+  assert.doesNotMatch(root, /dependency-name: ['"]?dompurify/)
+})
+test('Dependabot leaves version-bound dependencies to coordinated upgrades', () => {
+  const root = read('.github/dependabot.yml').split('  - package-ecosystem: npm')[1]
+  const rules = root.split(/^      - dependency-name: /m).slice(1)
+  const patched = [...read('pnpm-workspace.yaml').matchAll(/^  (\S+)@[\d.]+: patches\//gm)]
+  const coordinated = new Set([
+    ...patched.map(([, name]) => name),
+    '@types/react',
+    'playwright',
+    'xslt-polyfill',
+    '@giro3d/giro3d',
+    'web-ifc',
+    '@cornerstonejs/core',
+    '@cornerstonejs/dicom-image-loader',
+    '@cornerstonejs/metadata'
+  ])
+  const held = new Set()
+  for (const rule of rules) {
+    const name = rule.split('\n', 1)[0].replaceAll("'", '')
+    if (!rule.includes('version-update:semver-patch')) continue
+    assert.match(rule, /\n        update-types:/)
+    assert.doesNotMatch(rule, /\n        versions:/)
+    assert.match(rule, /version-update:semver-major/)
+    assert.match(rule, /version-update:semver-minor/)
+    held.add(name)
+  }
+  assert.deepEqual(held, coordinated)
+})
 test('independently released tooling patches are accepted', () => {
   const changed = structuredClone(fixture)
   for (const section of ['dependencies', 'devDependencies'])
@@ -179,7 +214,7 @@ test('Demo query parsing uses the reviewed qs security patch without losing nest
   assert.equal({}.fileViewerPolluted, undefined)
 })
 test('DOMPurify manifests, override and installed runtimes use the reviewed security release', () => {
-  const patchedVersion = '3.5.0'
+  const patchedVersion = '3.5.1'
   const override = read('pnpm-workspace.yaml').match(/^  dompurify: (\S+)$/m)?.[1]
   assert.equal(override, patchedVersion, 'Workspace override must not restore vulnerable DOMPurify')
   for (const path of [
@@ -197,21 +232,26 @@ test('docs-site Next uses the reviewed sharp security runtime', () => {
   const docs = JSON.parse(read('apps/docs-site/package.json'))
   assert.equal(
     docs.dependencies.next,
-    '16.4.6',
+    '16.5.0',
     'Docs must declare the reviewed Next security release'
   )
   const docsRequire = createRequire(new URL('../../apps/docs-site/package.json', import.meta.url))
   assert.equal(
+    docs.dependencies['fumadocs-ui'],
+    'npm:@fumadocs/base-ui@' + docs.dependencies['fumadocs-core'],
+    'The docs UI has an exact peer on fumadocs-core'
+  )
+  assert.equal(
     docsRequire('next/package.json').version,
-    '16.4.6',
+    '16.5.0',
     'Installed Next must match the security declaration'
   )
-  const patchedVersion = '0.35.5'
+  const patchedVersion = '0.35.6'
   const require = createRequire(new URL('../../apps/docs-site/package.json', import.meta.url))
   // Resolve through Next: a root dependency must not conceal its image-processing runtime.
   const nextRequire = createRequire(require.resolve('next/package.json'))
   assert.equal(nextRequire('sharp').versions.sharp, patchedVersion, 'Unsafe Next sharp runtime')
-  const override = read('pnpm-workspace.yaml').match(/^  'sharp@<0\.35\.5': (\S+)$/m)?.[1]
+  const override = read('pnpm-workspace.yaml').match(/^  'sharp@<0\.35\.6': (\S+)$/m)?.[1]
   assert.equal(override, patchedVersion, 'Workspace override must retain the reviewed sharp fix')
 })
 test('Dependabot groups version and security Angular updates in the nested fixture', () => {
@@ -250,7 +290,29 @@ test('IFC importer and copied WASM use the same verified physical web-ifc packag
   )
 })
 
+test('modern React consumers keep React 19 types when the legacy wrappers update', () => {
+  for (const directory of [
+    'apps/component-demo',
+    'apps/docs-site',
+    'examples/react-vite',
+    'packages/compat/react',
+    'packages/components/react',
+    'packages/components/react-full'
+  ]) {
+    const path = `${directory}/package.json`
+    const manifest = JSON.parse(read(path))
+    assert.match(manifest.devDependencies['@types/react'], /^[~^]?19\./, path)
+    const require = createRequire(new URL(`../../${path}`, import.meta.url))
+    assert.match(require('@types/react/package.json').version, /^19\./, path)
+    assert.match(require('react/package.json').version, /^19\./, path)
+  }
+})
 test('React legacy wrappers keep React 17 declarations when modern type packages update', () => {
+  const rootUpdates = read('.github/dependabot.yml').split('  - package-ecosystem: npm')[1]
+  assert.match(
+    rootUpdates,
+    /dependency-name: '@types\/react'\s+update-types:\s+- version-update:semver-major/
+  )
   for (const id of ['react-legacy', 'react-legacy-full']) {
     const path = `packages/components/${id}/package.json`
     const manifest = JSON.parse(read(path))

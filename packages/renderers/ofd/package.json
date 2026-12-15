@@ -1,6 +1,6 @@
 {
   "name": "@file-viewer/renderer-ofd",
-  "version": "3.4.0",
+  "version": "3.4.1",
   "private": false,
   "type": "module",
   "description": "Standalone OFD renderer plugin for File Viewer powered by DLTech21/ofd.js.",
@@ -49,6 +49,14 @@
     "dist",
     "file-viewer.capability.json",
     "vendor",
+    "!vendor/lapo-asn1js/oids.js",
+    "!vendor/lapo-asn1js/base64.js",
+    "!vendor/lapo-asn1js/hex.js",
+    "!vendor/dltech/jbig2/is_node.js",
+    "!vendor/dltech/jbig2/jbig2_stream.js",
+    "!vendor/dltech/jbig2/primitives.js",
+    "!vendor/dltech/jbig2/stream.js",
+    "THIRD_PARTY_NOTICES.md",
     "README.md",
     "README.en.md",
     "LICENSE",
@@ -65,7 +73,7 @@
     "verify:github-266": "node scripts/verify-github-266.mjs"
   },
   "dependencies": {
-    "@file-viewer/core": "workspace:3.4.0",
+    "@file-viewer/core": "workspace:3.4.1",
     "jszip": "3.10.2"
   },
   "devDependencies": {

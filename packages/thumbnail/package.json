@@ -1,6 +1,6 @@
 {
   "name": "@file-viewer/thumbnail",
-  "version": "3.4.0",
+  "version": "3.4.1",
   "private": false,
   "type": "module",
   "description": "High-performance browser thumbnail generation for File Viewer.",
@@ -44,14 +44,14 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@file-viewer/core": "workspace:3.4.0",
+    "@file-viewer/core": "workspace:3.4.1",
     "jszip": "3.10.2",
     "modern-screenshot": "^4.7.0"
   },
   "devDependencies": {
     "@xmldom/xmldom": "0.9.12",
     "epubjs": "0.3.93",
-    "esbuild": "^0.28.1",
+    "esbuild": "0.28.2",
     "happy-dom": "^21.0.4",
     "typescript": "^6.0.3",
     "vitest": "5.1.2"

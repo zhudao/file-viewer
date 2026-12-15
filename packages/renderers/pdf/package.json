@@ -1,6 +1,6 @@
 {
   "name": "@file-viewer/renderer-pdf",
-  "version": "3.4.0",
+  "version": "3.4.1",
   "private": false,
   "type": "module",
   "description": "Standalone PDF renderer plugin for File Viewer powered by PDF.js.",
@@ -45,6 +45,11 @@
       "import": "./dist/index.js",
       "default": "./dist/index.js"
     },
+    "./definition": {
+      "types": "./dist/definition.d.ts",
+      "import": "./dist/definition.js",
+      "default": "./dist/definition.js"
+    },
     "./identity-font-repair": {
       "types": "./dist/pdfIdentityFontRepair.d.ts",
       "import": "./dist/pdfIdentityFontRepair.js",
@@ -67,7 +72,7 @@
     "README.zh-CN.md"
   ],
   "scripts": {
-    "build": "tsc -b tsconfig.json && node scripts/stage-pdfjs-runtime.mjs",
+    "build": "tsc -b tsconfig.json --force && node scripts/stage-pdfjs-runtime.mjs",
     "type-check": "tsc -b tsconfig.json",
     "verify:worker-network": "node scripts/verify-worker-network.mjs --built",
     "verify:pdfjs-runtime": "node scripts/stage-pdfjs-runtime.mjs --check",
@@ -79,7 +84,7 @@
     "verify:hand-tool:installed": "node scripts/verify-hand-tool-installed.mjs"
   },
   "dependencies": {
-    "@file-viewer/core": "workspace:3.4.0",
+    "@file-viewer/core": "workspace:3.4.1",
     "@fontsource-variable/noto-sans-sc": "5.3.1"
   },
   "peerDependencies": {

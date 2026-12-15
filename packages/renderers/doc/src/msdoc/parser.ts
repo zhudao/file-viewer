@@ -3,6 +3,7 @@ import { cleanTextControlChars, pushWarning, shallowEqual, uniqueId } from '../c
 import { parseClx, buildPieceTextCache, getTextByCp, splitParagraphRanges } from './clx.js';
 import { DOC_CONTROL } from './constants.js';
 import { parseFib } from './fib.js';
+import { readTextboxSections } from './sections.js';
 import { readTextboxLayout } from './textboxes.js';
 import { readChpxRuns, readPapxRuns, type ChpxRun } from './fkp.js';
 import { parseFonts } from './fonts.js';
@@ -670,6 +671,15 @@ export function normalizeRowEndOnlyTables(paragraphs: ParagraphModel[]): void {
 
     if (remainingCells > 0) continue;
 
+    // An explicit cell PAPX bounds the row. A preceding table may have the
+    // same outer grid while the body between the two belongs to neither.
+    if (rowParagraphs.some(p => p.paraState.inTable || p.paraState.itap)) {
+      for (const paragraph of rowParagraphs) {
+        if (!getTableDepth(paragraph.paraState)) inheritRowEndTableState(paragraph, rowEnd);
+      }
+      continue;
+    }
+
     // Some Word/WPS producers store all table properties only on the row-end
     // PAPX. Paragraph marks inside a cell then look like ordinary paragraphs.
     // When the immediately preceding row has the same outer grid and table
@@ -693,9 +703,8 @@ export function normalizeRowEndOnlyTables(paragraphs: ParagraphModel[]): void {
       && previousRowEnd.sourceRange?.flowId === rowEnd.sourceRange?.flowId
       && tableGridSignature(previousRowEnd) === tableGridSignature(rowEnd)
     ) {
-      for (let leading = previousRowEndIndex + 1; leading < index; leading += 1) {
-        const paragraph = paragraphs[leading]!;
-        if (!rowParagraphs.includes(paragraph)) rowParagraphs.push(paragraph);
+      for (let leading = previousRowEndIndex + 1; leading <= cursor; leading += 1) {
+        rowParagraphs.push(paragraphs[leading]!);
       }
     }
 
@@ -708,7 +717,10 @@ export function normalizeRowEndOnlyTables(paragraphs: ParagraphModel[]): void {
  * a cell/row. Treating all 0x07 runs as one table destroys nested grids.
  * The explicit stack advances once per paragraph, including malformed depth jumps.
  */
-export function buildBlocks(paragraphs: ParagraphModel[]): MsDocParseResult['blocks'] {
+export function buildBlocks(
+  paragraphs: ParagraphModel[],
+  onBlockStart?: (blockIndex: number, cp: number) => void,
+): MsDocParseResult['blocks'] {
   const blocks: MsDocParseResult['blocks'] = [];
   type CellContent = NonNullable<TableCellBlock['blocks']>;
   interface PendingTable {
@@ -766,6 +778,8 @@ export function buildBlocks(paragraphs: ParagraphModel[]): MsDocParseResult['blo
       while (stack.length) finishTable();
     }
     while (stack.length && stack[stack.length - 1]!.table.depth > depth) finishTable();
+    // A table belongs to the section containing its first cell, even when nested.
+    if (!stack.length && paragraph.storyKind === 'main') onBlockStart?.(blocks.length, paragraph.cpStart);
     if (depth <= 0) {
       blocks.push(paragraphToBlock(paragraph));
       continue;
@@ -928,7 +942,16 @@ export function parseMsDoc(input: ArrayBuffer | Uint8Array | ArrayBufferView, op
   });
 
   normalizeRowEndOnlyTables(paragraphs);
-  const blocks = buildBlocks(paragraphs);
+  const sections = options.includePageGeometry
+    ? textboxLayout?.sections ?? readTextboxSections(wordBytes, tableBytes, fib.fibRgFcLcb, warnings)
+    : [];
+  const pageSections: NonNullable<MsDocParseResult['pageSections']> = [];
+  let nextSection = 0;
+  const blocks = buildBlocks(paragraphs, sections.length ? (blockIndex, cp) => {
+    const previous = nextSection;
+    while (nextSection < sections.length && sections[nextSection]!.mainCpRange.start <= cp) nextSection++;
+    if (nextSection > previous) pageSections.push({ blockIndex, section: sections[nextSection - 1]! });
+  } : undefined);
   if (textboxLayout) {
     const framesById = new Map(textboxLayout.frames.map(f => [f.id, f]));
     const flows = (block: ParagraphBlock | TableBlock): Set<string> => block.type === 'paragraph'
@@ -995,6 +1018,7 @@ export function parseMsDoc(input: ArrayBuffer | Uint8Array | ArrayBufferView, op
     kind: 'msdoc',
     version: 1,
     ...(textboxLayout ? { textboxLayout } : {}),
+    ...(pageSections.length ? { pageSections } : {}),
     warnings,
     meta: {
       fib: {

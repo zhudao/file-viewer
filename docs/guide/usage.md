@@ -92,8 +92,14 @@ if (!result.previewable) {
 | `pdf`, `docx`, `spreadsheet`, `cad`, `typst`, `drawing`, `data`, `binary` | Renderer-specific asset URLs and behavior knobs. |
 | `cad.showImageExport` | Show the renderer-local PNG/JPEG buttons, default `true`. Hiding them does not change the shared original-file download button; download and HTML-export permission gates still apply. |
 | `presentation.workerUrl` | Optional explicit PPTX Worker URL. Otherwise the renderer discovers the standard copied asset manifest under the application asset base, then retains the package's development fallback. See [Angular integration](/guide/quickstart-web). |
+| `presentation.pptxPlayback` | `animations` controls on-slide effects, including model motion and embedded GLB clips set to play automatically. `transitions` controls slide changes, including Morph. Set `autoAdvance` to `true` to follow slide timings. Adjust `speed` from 0.25 to 4 without changing audio or video speed. |
+| `presentation.pptxMedia` | Defaults to `true`. Background music can continue across slides and stops when you leave the specified range or exit the slideshow. Set to `false` to use saved pictures for video and 3D models and mute embedded audio, including transition sounds. |
 | `hooks` | Load start, load complete, unload start, unload complete, errors, and renderer context callbacks. |
 | `beforeOperation` | Global pre-action guard for download, print, export HTML, zoom, and custom operations. |
+
+### A slide inside your own modal
+
+Use [the standalone PPTX viewer](https://github.com/flyfish-dev/file-viewer/blob/main/packages/renderers/pptx/README.md#embed-a-slide-in-your-own-ui) when the application provides the controls. Open the file once with `PptxDocument.open`, then use `PptxViewer.open` with `mode: 'single'` for each sized container. A cover can use `slides: [1]` and `interactive: false`. To synchronize two views, call `otherViewer.goToSlide(page)` from `onSlideChange`. Page numbers start at 1. These options belong to the standalone viewer.
 
 ## Preset And Renderer Matrix
 
@@ -161,7 +167,7 @@ EML and MSG attachments open through the same resolved renderer registry as the 
 | `docx.workerUrl` / `docx.workerJsZipUrl` | Self-host DOCX worker and JSZip assets. |
 | `docx.workerTimeout` | Worker startup timeout. The default is 5000ms so unsupported paths, MIME, CSP, or WebView environments fall back quickly. |
 | `docx.progressive` | Lets the renderer yield between batches to improve first content and scroll responsiveness on large documents. |
-| `docx.visualPagination` | Optional fixed-height, measured pagination. Continuous flow is the default; it preserves author-inserted page breaks and section boundaries, but does not automatically split long tables or paragraphs. |
+| `docx.visualPagination` | Binary DOC / DOT files paginate by paper size and measured content by default. Set `false` for explicit breaks only. DOCX defaults to continuous flow. Set `true` to split long paragraphs and tables by page height. Font differences may affect page counts. |
 | `docx.reviewMode` | Text revisions in DOC and DOCX: `all` (default) keeps insertions underlined and deletions struck through; `final` shows the revised text and `original` shows the text before those changes. Text revisions include tracked tabs, soft breaks, and paragraph marks; removing a paragraph mark joins content within the same text flow or table cell. This does not accept or reject revisions in the source file. |
 | DOCX comments | Select a comment marker in the `all` review mode to read its contents. The `final` and `original` modes hide comment markers. Print and HTML export omit the comment overlays. |
 | `text.htmlView` | Initial HTML/HTM view: `preview` (default) or `source`. The page/source buttons switch views. Preview preserves inline styles and embedded images in an isolated sandbox; scripts, forms, external navigation, and external resources are blocked. This is a static document preview, not a website runtime. |

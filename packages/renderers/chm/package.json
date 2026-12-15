@@ -1,6 +1,6 @@
 {
   "name": "@file-viewer/renderer-chm",
-  "version": "3.4.0",
+  "version": "3.4.1",
   "private": false,
   "type": "module",
   "sideEffects": false,
@@ -67,7 +67,6 @@
     "rust/LICENSE",
     "rust/NOTICE.md",
     "rust/THIRD_PARTY_LICENSES.md",
-    "rust/src",
     "file-viewer.capability.json",
     "README.md",
     "README.en.md",
@@ -83,7 +82,7 @@
     "type-check": "tsc -b tsconfig.json"
   },
   "dependencies": {
-    "@file-viewer/core": "workspace:3.4.0"
+    "@file-viewer/core": "workspace:3.4.1"
   },
   "devDependencies": {
     "esbuild": "^0.28.1",

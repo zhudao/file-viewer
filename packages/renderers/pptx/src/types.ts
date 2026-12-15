@@ -1,5 +1,6 @@
 import type { PptxPresentationLabels, PptxPresentationState } from './presentation';
 import type { PptxChartCollection } from './chart-types';
+import type { PptxPlaybackOptions, PptxSlidePlayback } from './playback-types';
 
 export type PptxFitMode = 'contain' | 'none';
 
@@ -43,6 +44,18 @@ export interface PptxSlideSize {
   [key: string]: unknown;
 }
 
+export interface PptxSlideSummary {
+  /** One-based position in presentation order. */
+  slideNumber: number;
+  title: string;
+  summary: string;
+}
+
+export interface PptxDocumentOptions extends PptxWorkerFactoryOptions {
+  zipLimits?: PptxZipLimits;
+  signal?: AbortSignal;
+}
+
 export type PptxDiagnosticErrorCode =
   | 'PPTX_FILE_EMPTY'
   | 'PPTX_FILE_TOO_LARGE'
@@ -66,14 +79,26 @@ export interface PptxDiagnosticError {
   hint?: string;
 }
 
-export interface PptxViewerOptions extends PptxWorkerFactoryOptions {
+export interface PptxViewerOptions extends PptxDocumentOptions {
+  /** The host owns the controls, keyboard and gestures in single mode. */
+  mode?: 'list' | 'single';
+  /** One-based source slide numbers, shown in presentation order. */
+  slides?: readonly number[];
+  initialSlide?: number;
+  mediaProcess?: boolean;
+  interactive?: boolean;
+  externalLinkPolicy?: 'allow' | 'block';
+  onSlideChange?: (slideNumber: number) => void;
+  /** Return false to handle navigation entirely in the host. */
+  onInternalSlideLink?: (slideNumber: number) => boolean | void;
   styleRoot?: ShadowRoot;
   fitMode?: PptxFitMode;
   zoomPercent?: number;
-  zipLimits?: PptxZipLimits;
   engineOptions?: Partial<NativePptxEngineOptions>;
   lazySlides?: boolean;
+  /** Defer browser loading of embedded media until playback is requested. */
   lazyMedia?: boolean;
+  playback?: PptxPlaybackOptions;
   listOptions?: PptxListOptions;
   onProgress?: (progress: number, message: unknown) => void;
   onThumbnail?: (base64Jpeg: string) => void;
@@ -90,8 +115,10 @@ export interface PptxViewerOptions extends PptxWorkerFactoryOptions {
 
 export interface PptxWorkerMessage {
   type: string;
+  requestId?: number;
   data?: unknown;
   slide_num?: number;
   file_name?: string;
   charts?: PptxChartCollection;
+  playback?: PptxSlidePlayback;
 }
