@@ -44,6 +44,9 @@ import {
   Zap
 } from '@lucide/vue'
 import { FORMAT_CATALOG_SUMMARY } from './formatCatalog.generated'
+import { pageLanguage, type PageProps } from './page'
+import SiteLinks from './components/SiteLinks.vue'
+import GuideSection from './components/GuideSection.vue'
 import AFileStage from './components/AFileStage.vue'
 import BrowserCompatibility from './components/BrowserCompatibility.vue'
 import FormatExperience from './components/FormatExperience.vue'
@@ -133,7 +136,6 @@ const sitePreviewImageUrls = {
   zh: `${siteRootUrl}social-preview.png`,
   en: `${siteRootUrl}social-preview.png`
 } satisfies Record<Locale, string>
-const siteLocalePreferenceKey = 'flyfish-site-locale-preference'
 const siteThemePreferenceKey = 'flyfish-site-theme-preference'
 
 type SiteMetadata = {
@@ -150,8 +152,8 @@ const siteMetadata = {
   zh: {
     lang: 'zh-CN',
     canonical: siteRootUrl,
-    title: 'File Viewer：纯前端文件预览组件，浏览器在线预览 Office、PDF、CAD',
-    description: `轻量级纯前端文件预览组件：嵌入业务系统，在浏览器里在线预览 Word、Excel、PPT、PDF、OFD 和 DWG 图纸，无需后端转码、无需安装插件，支持 Vue、React、Web Component，可内网离线私有化部署。${registeredExtensionCount} 个已注册扩展名（${stableExtensionCount} 个稳定、${experimentalExtensionCount} 个实验）。`,
+    title: 'File Viewer 文件预览组件 | 在浏览器中查看 Office、PDF 和 CAD',
+    description: `把 File Viewer 嵌入网页，直接预览 Word、Excel、PPT、PDF、OFD 和 CAD 图纸。无需服务器转码或安装插件。支持 Vue、React 和 Web Component，也可以部署到内网。已登记 ${registeredExtensionCount} 个扩展名，其中 ${stableExtensionCount} 个稳定支持，${experimentalExtensionCount} 个仍在试验中。`,
     ogLocale: 'zh_CN',
     ogLocaleAlternate: 'en_US',
     imageAlt: 'File Viewer：浏览器内预览文件，资源可自托管'
@@ -160,7 +162,7 @@ const siteMetadata = {
     lang: 'en',
     canonical: siteEnglishUrl,
     title: 'File Viewer for Office, PDF & CAD | Flyfish',
-    description: `Open-source browser file viewer for Office, PDF, CAD, archives, email, and ${registeredExtensionCount} registered extensions (${stableExtensionCount} stable, ${experimentalExtensionCount} experimental) across ${previewPipelineCount} lazy preview pipelines. No conversion server. Self-hosted and offline-ready.`,
+    description: `Preview Office files, PDFs, CAD drawings, archives and email in your browser. Host File Viewer on your own network without a conversion server. The catalog lists ${registeredExtensionCount} extensions (${stableExtensionCount} stable, ${experimentalExtensionCount} experimental).`,
     ogLocale: 'en_US',
     ogLocaleAlternate: 'zh_CN',
     imageAlt: 'File Viewer: local browser previews with self-hosted runtime assets'
@@ -175,7 +177,8 @@ hljs.registerLanguage('xml', xml)
 
 // Prerendered pages are static zh at "/" and en at "/en/". The same value is used by the
 // build-time prerender (no window) and by hydration, so the first client render matches the HTML.
-const locale = ref<Locale>(resolveBootLocale())
+const props = defineProps<PageProps>()
+const locale = computed<Locale>(() => pageLanguage(props.pathname))
 const siteTheme = ref<SiteTheme>('light')
 const siteMain = ref<HTMLElement | null>(null)
 const topbar = ref<HTMLElement | null>(null)
@@ -328,7 +331,7 @@ const copy = {
     nav: { demo: '在线演示' },
     hero: {
       subtitle:
-        '嵌入业务系统的纯前端文件预览组件：在浏览器里直接看 Word、Excel、PPT、PDF 和 CAD 图纸，不用后端转码、不装插件，内网离线也能用。',
+        '把 File Viewer 嵌入网页，点开附件就能看 Word、Excel、PPT、PDF 和 CAD 图纸。不用装插件，部署到内网也能用。',
       secondary: '接入文档',
       proof: [
         `${stableExtensionCount} 个稳定扩展名`,
@@ -340,10 +343,10 @@ const copy = {
     demoIntro:
       '打开本地文件、粘贴文件链接，或从样例里选一份。可以翻页、缩放和切换主题，手机上也能用。',
     solutionsTitle: '常见用法',
-    solutionsIntro: '把预览放到原来处理文件的地方，比如审批页、图纸审核页或工单详情。',
+    solutionsIntro: '审批时读合同，审图时看图层，处理工单时查附件，都可以留在当前页面。',
     ecosystemTitle: '把预览接到你的项目里',
     ecosystemIntro:
-      '选你在用的框架，照着下面的安装命令和示例接入。Full 包自带全部格式预设。用 Vite 可以让插件自动复制资源，其他构建工具可以运行一次包里的复制命令。',
+      '选择框架，复制安装命令和示例代码。Full 包自带 preset-all。用 Vite 时，插件可以自动复制所需资源。其他构建工具可以用包里的复制命令。',
     supportTitle: '支持与联系',
     footer: 'File Viewer 由 Flyfish Dev 维护。项目源码和软件包采用 Apache-2.0，第三方依赖沿用各自的许可证。'
   },
@@ -351,7 +354,7 @@ const copy = {
     nav: { demo: 'Live demo' },
     hero: {
       subtitle:
-        'Open Office files, PDFs, CAD drawings, and archives. The browser processes the files. You can host the viewer on a private network or use it offline.',
+        'Open Office files, PDFs, CAD drawings and archives in your web app. Your browser handles the preview, even on a private network.',
       secondary: 'Integration docs',
       proof: [
         `${stableExtensionCount} stable extensions`,
@@ -366,7 +369,7 @@ const copy = {
     solutionsIntro: 'Add a preview where people already work with files, such as an approval page, a drawing review, or a support ticket.',
     ecosystemTitle: 'Add File Viewer to your project',
     ecosystemIntro:
-      'Pick your framework below for the install command and an example. Full packages include all presets. Let the Vite plugin copy the assets or run the included copy command for other build tools.',
+      'Select your framework for the install command and sample code. Full packages include preset-all. Use the Vite plugin to copy assets automatically or run the copy command with other build tools.',
     supportTitle: 'Support and contact',
     footer:
       'Flyfish Dev maintains File Viewer. The source and packages use Apache-2.0. Third-party dependencies use their own licenses.'
@@ -460,7 +463,7 @@ const scenarios = computed<Scenario[]>(() =>
         },
         {
           title: 'AI 文档工作台',
-          summary: '搜索、高亮、定位、导出 HTML 和文本切片为溯源、向量化与知识提取留好接口。',
+          summary: '用搜索和高亮找到引用的原文。需要建立向量索引时，可以导出 HTML 或分段提取文本。',
           icon: Sparkles
         }
       ]
@@ -498,7 +501,7 @@ const scenarios = computed<Scenario[]>(() =>
         {
           title: 'AI document workspaces',
           summary:
-            'Search, highlights, anchors, HTML export, and text chunks prepare the ground for citation and vector workflows.',
+            'Search and highlight the passage behind a citation. Export HTML or split the text into chunks for indexing.',
           icon: Sparkles
         }
       ]
@@ -553,7 +556,7 @@ const quickStartItems = computed<QuickStartItem[]>(() => [
       ? '创建项目或接入已有项目'
       : 'Create a project or add File Viewer to one',
     summary: isZh.value
-      ? 'CLI 可以新建项目，也能识别已有项目的框架。你可以选需要的格式、用私有 npm 源，或准备离线用的 tgz 包。原有 copy-assets 命令也能用。'
+      ? '用 CLI 新建项目或给已有项目加上预览。可以自己选格式、指定私有 npm 源，或提前下载离线安装包。原来的 copy-assets 命令仍可使用。'
       : 'The CLI can create a project or detect the framework in an existing one. You can pick formats, use a private registry, or prepare offline tgz packages. The copy-assets command still works.',
     language: 'Shell',
     highlightLanguage: 'bash',
@@ -926,8 +929,8 @@ const explorerPrimaryItems = computed<ExplorerItem[]>(() => [
   {
     href: '#demo',
     section: 'demo',
-    label: isZh.value ? '试用文件预览' : 'Try file preview',
-    note: isZh.value ? '打开本地文件或试用样例' : 'Open a local file or try a sample',
+    label: isZh.value ? '在线预览' : 'Try file preview',
+    note: isZh.value ? '打开本地文件或选择样例' : 'Open a local file or try a sample',
     icon: MonitorPlay
   },
   {
@@ -935,7 +938,7 @@ const explorerPrimaryItems = computed<ExplorerItem[]>(() => [
     section: 'formats',
     label: isZh.value ? '查文件格式' : 'Find supported formats',
     note: isZh.value
-      ? `${registeredExtensionCount} 个已注册扩展名，匹配 ${previewPipelineCount} 条预览链路`
+      ? `${registeredExtensionCount} 个扩展名，由 ${previewPipelineCount} 个预览模块处理`
       : `${registeredExtensionCount} registered extensions across ${previewPipelineCount} preview pipelines`,
     icon: FileText
   },
@@ -999,40 +1002,6 @@ const activeFlatNavId = computed<NavAnchorId | null>(() => {
   return null
 })
 
-function resolveBootLocale(): Locale {
-  const pathname =
-    typeof window !== 'undefined'
-      ? window.location.pathname
-      : ((globalThis as { __FV_SSR_PATH__?: string }).__FV_SSR_PATH__ ?? '/')
-  return resolveLocaleFromPathname(pathname) ?? 'zh'
-}
-
-function resolveLocaleFromPathname(pathname: string): Locale | undefined {
-  const normalizedPathname = pathname.toLowerCase()
-  if (normalizedPathname === '/en' || normalizedPathname.startsWith('/en/')) {
-    return 'en'
-  }
-  if (normalizedPathname === '/zh' || normalizedPathname.startsWith('/zh/')) {
-    return 'zh'
-  }
-  return undefined
-}
-
-function resolvePathForLocale(nextLocale: Locale) {
-  return nextLocale === 'en' ? '/en/' : '/'
-}
-
-function syncBrowserPathForLocale(nextLocale: Locale) {
-  const pathLocale = resolveLocaleFromPathname(window.location.pathname)
-  if ((nextLocale === 'zh' && pathLocale !== 'en') || pathLocale === nextLocale) {
-    return
-  }
-
-  const nextPath = resolvePathForLocale(nextLocale)
-  const nextUrl = `${nextPath}${window.location.search}${window.location.hash}`
-  window.history.replaceState(null, '', nextUrl)
-}
-
 function setMetaContent(selector: string, content: string) {
   const element = document.querySelector<HTMLMetaElement>(selector)
   if (element) {
@@ -1049,7 +1018,7 @@ function setLinkHref(selector: string, href: string) {
 
 function updateDocumentMetadata(nextLocale: Locale) {
   const metadata = siteMetadata[nextLocale]
-  const canonical = resolveCanonicalForCurrentPath()
+  const canonical = metadata.canonical
   const previewImageUrl = sitePreviewImageUrls[nextLocale]
   document.documentElement.lang = metadata.lang
   document.title = metadata.title
@@ -1068,64 +1037,13 @@ function updateDocumentMetadata(nextLocale: Locale) {
   setMetaContent('meta[name="twitter:image"]', previewImageUrl)
 }
 
-function readStoredLocalePreference(): Locale | undefined {
-  try {
-    const storedLocale = window.localStorage.getItem(siteLocalePreferenceKey)
-    return storedLocale === 'zh' || storedLocale === 'en' ? storedLocale : undefined
-  } catch {
-    return undefined
-  }
-}
-
-function writeStoredLocalePreference(nextLocale: Locale) {
-  try {
-    window.localStorage.setItem(siteLocalePreferenceKey, nextLocale)
-  } catch {
-    // Storage can be unavailable in privacy-restricted browsing modes.
-  }
-}
-
-function prefersChineseEnvironment() {
-  const languages = navigator.languages?.length
-    ? navigator.languages
-    : [navigator.language].filter(Boolean)
-  return languages.some((language) => language.toLowerCase().startsWith('zh'))
-}
-
-function resolveInitialLocale(): Locale {
-  const requested = new URLSearchParams(window.location.search).get('lang')
-  if (requested === 'zh-CN' || requested === 'zh') return 'zh'
-  if (requested === 'en-US' || requested === 'en') return 'en'
-  const pathLocale = resolveLocaleFromPathname(window.location.pathname)
-  if (pathLocale) {
-    return pathLocale
-  }
-
-  const storedLocale = readStoredLocalePreference()
-  if (storedLocale) {
-    return storedLocale
-  }
-
-  if (prefersChineseEnvironment()) {
-    return 'zh'
-  }
-
-  return 'en'
-}
-
-function resolveCanonicalForCurrentPath() {
-  return resolveLocaleFromPathname(window.location.pathname) === 'en' ? siteEnglishUrl : siteRootUrl
-}
-
-function toggleLocale() {
-  const nextLocale = isZh.value ? 'en' : 'zh'
-  navExplorerOpen.value = false
-  writeStoredLocalePreference(nextLocale)
-  locale.value = nextLocale
+function toggleLocale(event: MouseEvent) {
+  if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return
+  event.preventDefault()
   const url = new URL(window.location.href)
+  url.pathname = isZh.value ? '/en/' : '/'
   url.searchParams.delete('lang')
-  window.history.replaceState(null, '', url)
-  syncBrowserPathForLocale(nextLocale)
+  window.location.assign(url.href)
 }
 
 function selectQuickStart(index: number) {
@@ -1279,21 +1197,11 @@ function handleDemoFrameLoad() {
   demoFrameReady.value = true
 }
 
-watch(locale, (nextLocale) => {
-  demoFrameReady.value = false
-  updateDocumentMetadata(nextLocale)
-  void nextTick(requestPageNavStateUpdate)
-})
-
 watch(siteTheme, applyTheme)
 
 onMounted(async () => {
   siteTheme.value = resolveInitialTheme()
   applyTheme(siteTheme.value)
-  locale.value = resolveInitialLocale()
-  if (readStoredLocalePreference() || prefersChineseEnvironment()) {
-    syncBrowserPathForLocale(locale.value)
-  }
   updateDocumentMetadata(locale.value)
   void loadGithubStarCount()
   await nextTick()
@@ -1405,6 +1313,7 @@ onBeforeUnmount(() => {
         <a :href="commercialPageUrl">
           {{ isZh ? '商业版' : 'Commercial' }}
         </a>
+        <a :href="isZh ? '/guides/' : '/en/guides/'">{{ isZh ? '指南' : 'Guides' }}</a>
       </div>
       <button
         ref="navMenuButton"
@@ -1482,6 +1391,7 @@ onBeforeUnmount(() => {
             </span>
           </a>
         </div>
+        <SiteLinks :is-zh="isZh" />
       </section>
       <div class="topbar-actions">
         <button
@@ -1504,9 +1414,9 @@ onBeforeUnmount(() => {
           <GitHubMark />
           <span v-if="githubStarCount !== null" class="github-star-count" aria-hidden="true">{{ githubStarsLabel }}</span>
         </a>
-        <button class="language-toggle" type="button" :title="isZh ? 'Switch to English' : '切换到中文'" @click="toggleLocale">
+        <a class="language-toggle" :href="isZh ? '/en/' : '/'" :hreflang="isZh ? 'en' : 'zh-CN'" :title="isZh ? 'Switch to English' : '切换到中文'" @click="toggleLocale">
           {{ nextLocaleLabel }}
-        </button>
+        </a>
         <a class="topbar-action" :href="localizedDemoUrl" target="_blank" rel="noreferrer">
           <span class="topbar-action-label-full">{{ currentCopy.nav.demo }}</span>
           <span class="topbar-action-label-short">{{ isZh ? '演示' : 'Demo' }}</span>
@@ -1814,6 +1724,8 @@ onBeforeUnmount(() => {
       </div>
     </section>
 
+    <GuideSection :is-zh="isZh" />
+
     <ProductResources
       :is-zh="isZh"
       :docs-url="docsUrl"
@@ -1834,7 +1746,7 @@ onBeforeUnmount(() => {
       <section class="support-channels" aria-labelledby="footer-contact-title">
         <h3 id="footer-contact-title">{{ isZh ? '联系团队' : 'Contact us' }}</h3>
         <template v-if="isZh">
-          <p class="support-scan-note">微信扫码，或在微信内长按识别。</p>
+          <p class="support-scan-note">微信扫码、长按识别，或发邮件到 <a href="mailto:admin@flyfish.dev">admin@flyfish.dev</a>。</p>
           <ul class="support-qr-grid">
             <li v-for="item in chineseContactItems" :key="item.id" class="support-qr-card">
               <div class="support-qr-copy">
@@ -1896,6 +1808,7 @@ onBeforeUnmount(() => {
           </a>
         </div>
       </section>
+      <SiteLinks :is-zh="isZh" settings />
       <div class="footer-bottom">
         <p>{{ currentCopy.footer }}</p>
         <div class="footer-badges" aria-label="File Viewer directory badges">
