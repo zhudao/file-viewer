@@ -1,5 +1,6 @@
 import { clampWordScale, isPositiveFinite, readWordFitViewport } from './wordViewport.js'
 import { defaultMsDocCss, parseMsDocToHtml, sanitizeMsDocHtml, type MsDocParseResult } from '@file-viewer/doc'
+import { addRunningStories } from './wordDocRunningStories.js'
 import { captureDocPosition, docSheet, paginateDoc, trackDocPages, type DocSheet } from './wordDocPagination.js'
 
 import {
@@ -90,9 +91,13 @@ const WORD_PAGE_CSS = `
 .msdoc-page > .msdoc-root[data-msdoc-flow] > .msdoc-paragraph{
   line-height:1.5;
 }
-.msdoc-page > .msdoc-root[data-msdoc-flow] > :last-child{
+.msdoc-page > .msdoc-root[data-msdoc-flow] > :last-child,
+.msdoc-page > .msdoc-root[data-msdoc-flow] > [data-msdoc-flow-end]{
   margin-bottom:0!important;
 }
+.msdoc-running-story{position:absolute;box-sizing:border-box;}
+.msdoc-running-story > :first-child{margin-top:0;}
+.msdoc-running-story > :last-child{margin-bottom:0;}
 .msdoc-page .msdoc-page-break{
   display:none;
 }
@@ -199,7 +204,8 @@ type WordDocument = {
   html: string
   css: string
   layoutPages?: WordLayoutPages
-  parsed?: Pick<MsDocParseResult, 'blocks' | 'pageSections'>
+  headerFooterHtml?: string[]
+  parsed?: Pick<MsDocParseResult, 'blocks' | 'pageSections' | 'headerFooters'>
 }
 
 function wrapAsWordPages(targetWindow: Window, rendered: WordDocument, paginate: boolean) {
@@ -207,11 +213,17 @@ function wrapAsWordPages(targetWindow: Window, rendered: WordDocument, paginate:
   const doc = targetWindow.document
   const stage = doc.createElement('div')
   stage.className = 'msdoc-stage'
-  let sheet = paginate ? docSheet(MSDOC_PAGE_SIZE) : undefined
+  // Running stories also belong to explicitly split pages. Disabling measured
+  // pagination must not discard authored section identity or margins.
+  const hasRunningSections = !!(parsed?.headerFooters && rendered.headerFooterHtml?.length && parsed.pageSections?.length)
+  const useSections = paginate || hasRunningSections
+  let activeSection: number | undefined = useSections ? parsed?.pageSections?.[0]?.headerFooterIndex : undefined
+  let sheet = useSections ? docSheet(MSDOC_PAGE_SIZE) : undefined
   const newPage = (authored?: DocSheet) => {
     const size = authored ?? sheet
     const page = doc.createElement('section')
     page.className = 'msdoc-page'
+    if (activeSection != null) page.dataset.msdocSection = String(activeSection)
     const root = doc.createElement('div')
     root.className = 'msdoc-root'
     if (size) {
@@ -238,9 +250,11 @@ function wrapAsWordPages(targetWindow: Window, rendered: WordDocument, paginate:
   if (paginate) stage.lang = ''
   const content = sanitizeMsDocHtml(html, targetWindow)
   const contentBlockCount = content.childNodes.length
-  const sections = paginate ? parsed?.pageSections ?? [] : []
-  const starts = new Map(sections.map(({ blockIndex, section }) => [blockIndex, section]))
-  if (starts.has(0)) sheet = docSheet(MSDOC_PAGE_SIZE, starts.get(0))
+  const sections = useSections ? parsed?.pageSections ?? [] : []
+  const mapped = sections.length < 2 || parsed?.blocks.length === contentBlockCount
+  if (!mapped) activeSection = undefined
+  const starts = new Map(sections.map(row => [row.blockIndex, row]))
+  if (starts.has(0)) sheet = docSheet(MSDOC_PAGE_SIZE, starts.get(0)?.section)
   let root = newPage()
   // Splitting an HTML string at an in-cell mark can put an entire page inside a cell.
   for (const [index, node] of Array.from(content.childNodes).entries()) {
@@ -249,16 +263,25 @@ function wrapAsWordPages(targetWindow: Window, rendered: WordDocument, paginate:
       continue
     }
     const block = node as HTMLElement
-    const section = index && parsed?.blocks.length === contentBlockCount ? starts.get(index) : undefined
-    if (section) {
+    const entry = index && parsed?.blocks.length === contentBlockCount ? starts.get(index) : undefined
+    if (entry) {
+      const { section } = entry
+      activeSection = entry.headerFooterIndex
       const next = docSheet(MSDOC_PAGE_SIZE, section)
       const different = next.width !== sheet?.width || next.height !== sheet.height || next.padding !== sheet.padding
       sheet = next
-      if (different || section.breakKind !== 0) {
+      // Only measured mode may split solely because of a geometry change.
+      // In explicit-break mode, MS-DOC 2.9.235 permits a page boundary for the
+      // new/even/odd page operands (2–4), not continuous or new-column breaks.
+      // An incomplete or invalid SEPX cannot establish such a boundary.
+      const authoredPageBreak = section.status !== 'invalid' && !section.budgetExceeded
+        && (section.breakKind === 2 || section.breakKind === 3 || section.breakKind === 4)
+      if (paginate ? different || section.breakKind !== 0 : authoredPageBreak) {
         if (!root.hasChildNodes()) root.parentElement?.remove()
         root = newPage()
       }
     }
+    if (activeSection != null) block.dataset.msdocSection = String(activeSection)
     if (block.style.breakBefore === 'page' && root.hasChildNodes()) root = newPage()
     if (block.classList.contains('msdoc-paragraph')) {
       for (const marker of Array.from(block.querySelectorAll('.msdoc-page-break'))) {
@@ -401,7 +424,7 @@ function fitInlineDocImages(page: HTMLElement, view: Window, fittedImages: WeakS
 }
 
 function makeMsDocResponsive(
-  target: HTMLDivElement, stage: HTMLElement, measure: boolean, binary: boolean, fitImages: boolean
+  target: HTMLDivElement, stage: HTMLElement, measure: boolean, binary: boolean, fitImages: boolean, rendered: WordDocument
 ) {
   let pages = Array.from(stage.children) as HTMLElement[]
   if (!pages.length) {
@@ -438,6 +461,7 @@ function makeMsDocResponsive(
         if (!pages[0].firstElementChild?.getClientRects().length) return
         pages = paginateDoc(pages)
       }
+      if (view) addRunningStories(pages, rendered, view)
       for (const [index, page] of pages.entries()) {
         page.dataset.pageNumber = String(index + 1)
         page.dataset.viewerAnchorId = 'msdoc-page-' + (index + 1)
@@ -614,7 +638,9 @@ function makeMsDocResponsive(
 export default async function render(buffer: ArrayBuffer, target: HTMLDivElement, context?: FileRenderContext): Promise<AppWrapper> {
   const paginate = context?.options?.docx?.visualPagination !== false
   const rendered = await parseMsDocToHtml(buffer, {
-    parseOptions: { includePageGeometry: paginate },
+    // Section metadata is required to select a running story even when the
+    // host requests explicit breaks only. The measure flag remains independent.
+    parseOptions: { includePageGeometry: true },
     renderOptions: {
       reviewMode: context?.options?.docx?.reviewMode ?? 'all',
       css: defaultMsDocCss(),
@@ -640,7 +666,7 @@ export function mountWordDocument(
   const { stage, measure } = wrapAsWordPages(targetWindow, rendered, paginate)
   target.replaceChildren(style, stage)
   const disposeResponsive = makeMsDocResponsive(
-    target, stage, measure, !!rendered.parsed || paginate || !!rendered.layoutPages?.length, !!rendered.parsed
+    target, stage, measure, !!rendered.parsed || paginate || !!rendered.layoutPages?.length, !!rendered.parsed, rendered
   )
   context?.registerExportAdapter?.({
     includeDocumentStyles: false,
